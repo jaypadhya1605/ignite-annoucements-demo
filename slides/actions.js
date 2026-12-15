@@ -272,6 +272,27 @@ function render() {
     outcome("trade",`${result}, ${load} at 95%.`,"These four examples do not predict performance on real messages.",fewer?"direct":"");
   }
 }
+// -- choices
+(() => {
+"use strict";
+{{fit}}
+const buttons = document.querySelectorAll("[data-pick]");
+const scene = document.querySelector(".scene");
+function show(button) {
+  const choice = button.dataset.pick;
+  buttons.forEach(b => b.setAttribute("aria-pressed",String(b === button)));
+  scene.querySelectorAll("[data-view]").forEach(el => el.hidden = el.dataset.view !== choice);
+  scene.querySelectorAll("[data-hot]").forEach(el => el.classList.toggle("selected",el.dataset.hot === choice));
+  scene.querySelectorAll("[data-stage]").forEach(el => el.classList.toggle("new",el.dataset.stage === choice));
+  const label = scene.querySelector("[data-label]");
+  if (label) label.textContent = button.querySelector("h3").textContent;
+  scene.classList.remove("motion");
+  void scene.offsetWidth;
+  scene.classList.add("motion");
+}
+buttons.forEach(button => button.addEventListener("click",() => show(button)));
+show(scene.querySelector('[data-pick][aria-pressed="true"]'));
+})();
 // -- shared
 function draw() {
   scene.classList.remove("motion");

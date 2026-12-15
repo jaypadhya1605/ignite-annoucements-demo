@@ -1,0 +1,122 @@
+Microsoft Foundry | Ignite 2026 | Slides 11-17
+Read the spoken lines. Follow [ACTION] without reading it aloud. The links are for reference.
+
+11 | Which source should staff use?
+
+This talks about how Microsoft IQ helps staff choose the right source.
+A member calls and says, "I moved and lost my ID card. When will my replacement arrive?"
+
+[ACTION] Select Work IQ.
+Who agreed to call the member back? Work IQ can find that in the meeting notes.
+
+[ACTION] Select Fabric IQ. Point to "mailed last month."
+Suppose we received 100 requests last month but mailed 80 cards. Fabric IQ counts 80. That total can't tell us whether this member's card shipped.
+
+[ACTION] Select Foundry IQ.
+Our sample policy says seven business days from mailing, not from the request.
+
+[ACTION] Select Web IQ.
+For today's office hours, we can check the public website without sharing member details.
+
+Now let's see how the agent drafts a reply.
+
+[Ignite 2026] Microsoft IQ: https://aka.ms/miq-ignitelaunchblog
+Foundry IQ: https://aka.ms/Ignite26FIQ
+Web IQ: https://aka.ms/webiqnews
+
+
+12 | How do the policies change the reply?
+
+This talks about how Foundry Agent Service uses two policies to draft a reply. Our caller also needs a digital card today.
+
+[ACTION] Select With policies. Point to A and B in the draft.
+A says to confirm the new address first. B says the digital card is available today. The seven business days start after mailing.
+
+[ACTION] Select Without policies. Wait for the new draft.
+Without those sources, the agent should ask staff to check the timing instead of guessing.
+
+[Ignite 2026] Foundry Agent Service: https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/
+
+
+13 | What can the agent do on its own?
+
+This talks about which tasks we give the agent and which ones stay with staff.
+
+[ACTION] Select Look up a rule.
+A shared Toolbox lets both teams use the same approved policy tools.
+
+[ACTION] Select Ask the card team.
+The Agent2Agent tool lets one agent ask another, "Can the member use a digital card while they wait?"
+
+[ACTION] Select Open the portal.
+In this example, the agent can open the help page. Only staff can confirm the address and place the order.
+
+[Ignite 2026] Toolboxes and Agent2Agent: https://aka.ms/Ignite26agentstoolsdevblog
+Browser Automation: https://devblogs.microsoft.com/foundry/browser-automation-tool-ignite/
+
+
+14 | Did new instructions fix the missing citations?
+
+This talks about a simple way to improve the answer without changing the model.
+
+[ACTION] Select Replay comparison in PowerPoint or Run both versions in the browser.
+The first time, I asked for a short reply. The second time, I asked for the policy behind each step.
+
+[ACTION] Point to the source counts above the drafts.
+In the saved example, the first reply cited neither policy. The second cited both. Staff still need to check that the advice is right.
+
+[Ignite 2026] Continuous improvement: https://azure.microsoft.com/en-us/blog/continuous-improvement-comes-to-microsoft-foundry/
+Reviewer feedback: https://aka.ms/ignite26/human-in-loop
+
+
+15 | How do we catch the next mistake?
+
+This talks about catching the same mistake before we release a new version.
+
+[ACTION] Select Replay saved scores in PowerPoint or Load saved scores in the browser.
+These are saved results. We checked the two drafts for citations. We also checked whether a simulated call answered all three questions.
+
+[ACTION] Select 01: Find a recurring problem.
+Foundry Insights groups similar failures so we can see whether missing citations are a pattern.
+
+[ACTION] Select 03: Compare changes before release.
+Agent Optimizer suggests changes. We test them and decide which ones to use.
+
+[Ignite 2026] Insights and Agent Optimizer: https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/
+
+
+16 | When is it worth training a model?
+
+This talks about when a clearer instruction is enough and when training might help.
+
+[ACTION] Select Agent instructions.
+For a missing citation, I'd ask for the source first.
+
+[ACTION] Select Fine-tuning.
+If the same mistake keeps happening, I'd test examples that show the right answer.
+
+[ACTION] Select Replay file check in PowerPoint or Inspect training file in the browser.
+Foundry processed 12 fictional messages. We checked the file. We didn't train a model.
+
+[ACTION] Select MAI Licensed Weights.
+Microsoft announced a way for eligible teams to customize selected MAI models in their own Azure environment.
+
+[Ignite 2026] MAI Licensed Weights: https://microsoft.ai/news/introducing-mai-licensed-weights/
+Training in Foundry: https://ignite.microsoft.com/en-US/sessions/1787856611387001ESPE-1791588234779001CWCE?source=sessions
+
+
+17 | What would a stricter routing rule change?
+
+This talks about when a person should review a message before we send it to a team.
+A different member asks, "Did the paperwork from my last visit go through?" That could mean a claim or another form.
+
+[ACTION] Select Replay four cases in PowerPoint or Run four cases in the browser. Select 80% and point to Paperwork.
+In our example, Decision gives Claims a score of 91 percent. That's above 80 percent, so the message goes to Claims.
+
+[ACTION] Select 95%. Point to the Paperwork row and the totals on the right.
+The score hasn't changed. Now a person checks first. In these four examples, one extra review prevented one wrong transfer.
+
+[ACTION] Pause for discussion.
+Which messages would you always want a person to review?
+
+[Ignite 2026] Microsoft Decision 1.1: https://aka.ms/ignite26/microsoftdecision1.1

@@ -25,6 +25,8 @@ from present import DECK, SECTIONS, read_blocks
 
 ROOT = Path(__file__).resolve().parent
 SAMPLES = ROOT / "samples"
+# IDs 1-13 stay aligned with the browser exercises and the guide.
+DECK_ORDER = (1, 2, 3, 4, 14, 5, 6, 7, 15, 8, 16, 9, 17, 10, 11, 12, 13)
 ICONS = {
     "foundry": "M4 17L12 3l8 14M7 12h10M5 21h14",
     "models": "M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5",
@@ -67,34 +69,41 @@ def pages():
     values["fit"] = "const fit = " + template.split("const fit = ")[1].split("})();")[0]
     parts = re.split(r"^// -- ([a-z]+)\s*\n", source("actions.js"), flags=re.M)
     scripts = dict(zip(parts[1::2], parts[2::2]))
-    blocks = re.split(r"^<!-- (\d+) (\w+) -->\s*\n", source("blocks.html"), flags=re.M)
-    for number, section, block in zip(blocks[1::3], blocks[2::3], blocks[3::3]):
-        if int(number) != len(result) + 1 or section != SECTIONS[len(result)]:
+    blocks = re.split(r"^<!-- (\d+) (\w+)(?: (\w+))? -->\s*\n",
+                      source("blocks.html").rstrip() + "\n" + source("inserts.html"), flags=re.M)
+    for number, section, label, block in zip(blocks[1::4], blocks[2::4], blocks[3::4], blocks[4::4]):
+        if int(number) != len(result) + 1 or bool(label) != (len(result) >= len(SECTIONS)):
             raise ValueError(f"Unexpected section {section} on slide {number}")
+        if not label and section != SECTIONS[len(result)]:
+            raise ValueError(f"Unexpected browser exercise {section} on slide {number}")
         head, body = block.split("</header>")
         topic, title, lead = re.findall(r"<(?:div|h2|p)>(.*?)</(?:div|h2|p)>", head)
         plain = re.sub("<[^>]+>", "", title.replace("<br>", " "))
-        records = {key: replay[key] for key in re.findall('data-run="([^"]+)"', body)}
-        script = parts[0] + scripts[section] + scripts["shared"]
-        script = script.replace("{{records}}", json.dumps(records).replace("<", r"\u003c"))
+        if label:
+            script = scripts["choices"]
+        else:
+            label = f"{int(number)-1:02d}"
+            records = {key: replay[key] for key in re.findall('data-run="([^"]+)"', body)}
+            script = parts[0] + scripts[section] + scripts["shared"]
+            script = script.replace("{{records}}", json.dumps(records).replace("<", r"\u003c"))
         result.append(f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{plain}</title><style>{css}</style></head><body><div class="slide-frame">
 <section class="scene entering" id="{section}" data-title="{topic}" aria-labelledby="{section}-title">
-<div class="scene-head"><div class="eyebrow">{int(number)-1:02d} / {topic}</div>
+<div class="scene-head"><div class="eyebrow">{label} / {topic}</div>
 <h2 id="{section}-title" tabindex="-1">{title}</h2><p class="lead" role="status">{lead}</p></div>
 {body}</section></div><script>{script}</script></body></html>""")
-    if len(result) != len(SECTIONS):
+    if sorted(DECK_ORDER) != list(range(1, len(result) + 1)):
         raise ValueError("Incomplete slide sources")
     return [re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], page) for page in result]
 
 
 def preview(folder, number):
     first = folder / f"{number}.png"
-    second = folder / f"{number}-alt.png"
-    if not second.exists():
+    alternate = sorted(folder.glob(f"{number}-*.png"))
+    if not alternate:
         return first
-    frames = [Image.open(p).convert("RGB").quantize(colors=256) for p in (first, second)]
+    frames = [Image.open(p).convert("RGB").quantize(colors=256) for p in [first, *alternate]]
     gif = first.with_suffix(".gif")
     frames[0].save(gif, save_all=True, append_images=frames[1:], duration=5000, loop=0, disposal=2)
     return gif
@@ -152,19 +161,31 @@ def build(folder):
     app = package.part_related_by(RT.EXTENDED_PROPERTIES)
     props = etree.fromstring(app.blob)
     titles = props.find("{*}TitlesOfParts")[0]
-    for number, page in enumerate(content, 1):
+    for number in DECK_ORDER:
+        page = content[number - 1]
         title = html.fromstring(page).findtext("head/title")
         etree.SubElement(titles, titles[0].tag).text = title
         slide = deck.slides.add_slide(deck.slide_layouts[5])
         slide.shapes.title.text = title
         slide.shapes.title.element.find(".//{*}cNvPr").set("hidden", "1")
         notes = slide.notes_slide.notes_text_frame
-        for i, line in enumerate(guide.get_element_by_id(f"note-{number}").findall("p")):
+        article = guide.get_element_by_id(f"note-{number}")
+        for i, line in enumerate(article.findall("p")):
             p = notes.add_paragraph() if i else notes.paragraphs[0]
             p.text = line.text_content()
             p.space_after = Pt(5)
-            p.runs[0].font.size = Pt(14)
+            p.runs[0].font.size = Pt(10 if line.get("class") == "reference" else 14)
             p.runs[0].font.bold = line.get("class") == "cue"
+        links = article.findall("div/a")
+        if links:
+            p = notes.add_paragraph()
+            p.font.size = Pt(10)
+            p.text = "[Sources]"
+            for link in links:
+                p.add_run().text = "   "
+                run = p.add_run()
+                run.text = link.text_content()
+                run.hyperlink.address = link.get("href")
         embed(slide, page, number, folder)
     titles.set("size", str(len(titles)))
     props.find("{*}HeadingPairs")[0][-1][0].text = str(len(content))
@@ -185,4 +206,4 @@ def build(folder):
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         DECK.write_bytes(build(Path(tmp)))
-    print(f"Built {DECK.name} with {len(SECTIONS)} interactive slides.")
+    print(f"Built {DECK.name} with {len(DECK_ORDER)} interactive slides.")

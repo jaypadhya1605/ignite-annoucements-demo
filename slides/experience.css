@@ -128,6 +128,19 @@
 .twins p{font-size:14px;color:var(--muted);margin:4px 0 14px}
 .twins p:last-child{margin-bottom:0}
 #pilot .stack{gap:15px}
+.stack.flush{padding:0;gap:18px}
+:is(#spend,#multilingual,#context) .stack>.panel-title:first-child{min-height:34px}
+:is(#spend,#multilingual,#context) .accent{padding-top:19px}
+#spend .twins strong{font-variant-numeric:tabular-nums;line-height:1.3}
+#spend .twins .box{gap:14px}
+#spend .stack .track{flex-shrink:0}
+#multilingual .box{gap:5px}
+#context .stack.compact{padding-top:21px}
+#context .callout{text-wrap:balance}
+#context .dev-choice{padding:12px 18px;justify-content:flex-start}
+:is(#spend,#multilingual) .segmented{align-self:flex-start}
+:is(#multilingual,#context,#permissions) .box .reply{overflow:visible}
+.motion [data-view]:not([hidden]){animation:mesh-grow .35s both}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes waiting{50%{opacity:.52}}
 .motion .track div{animation:grow .55s ease-out both}

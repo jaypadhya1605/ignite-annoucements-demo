@@ -22,6 +22,7 @@ li{padding-bottom:6px}ol,ul{padding-left:23px;margin:6px 0}code{font-size:.94em;
 .short .item{padding:17px}.item a{font-size:14px;font-weight:650;text-decoration:none}.item h3{margin:7px 0 4px}
 .script-links{display:flex;flex-wrap:wrap;gap:8px 18px}.script-links a{font-weight:650}
 .script{margin:16px 0}.script p{color:#f6f8ff;font-size:19px;max-width:72ch}.script .cue{color:#65ddff;font-size:16px;font-weight:700}
+.script .reference{color:#b1bfd8;font-size:14px}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid #30405e;text-align:left;vertical-align:top;padding:14px 12px}thead{background:#17213b}
 tbody th{font-size:16px;min-width:136px}th .n{color:#65ddff;display:block;font-size:13px;letter-spacing:.05em;margin-bottom:3px}td{overflow-wrap:anywhere}
 .walk td:nth-child(2){width:34%}.walk td:last-child{width:47%}tr:target{background:#192944}tbody tr:hover{background:#17213b99}
@@ -35,7 +36,7 @@ audio{width:100%;height:42px;margin:12px 0;color-scheme:dark}details{margin:15px
 </head>
 <body>
 <header><div class="top">
-<div class="eyebrow">Microsoft Ignite 2026 &nbsp; / &nbsp; Presenter guide &nbsp; / &nbsp; 13 slides</div>
+<div class="eyebrow">Microsoft Ignite 2026 &nbsp; / &nbsp; Presenter guide &nbsp; / &nbsp; 13 browser exercises &nbsp; / &nbsp; 17 PowerPoint slides</div>
 <h1>From a lost ID card to a <span class="blue">cited reply</span></h1>
 <div class="hero">
   <section class="panel"><h3>Start the demo</h3>
@@ -48,11 +49,11 @@ audio{width:100%;height:42px;margin:12px 0;color-scheme:dark}details{margin:15px
   <section class="panel"><h3>Keep the guide on your screen</h3>
     <p><span class="chip">Live</span> The browser calls Azure only when you run an exercise. The examples use fictional data. No claim or card action is taken.</p>
     <p><span class="chip off">Replay</span> Without a local configuration the browser shows <b>Replay only</b>. With Azure configured, select <b>Replay</b> or <b>Switch to live</b> at the top right. PowerPoint shows recorded results.</p>
-    <p><a href="#script">Open the speaker script</a></p>
+    <p><a href="#script">Browser script</a> &middot; <a href="Foundry%20-%20read%20aloud%20-%20slides%2011-17.txt">Start at PowerPoint slide 11: Microsoft IQ</a></p>
   </section>
 </div>
 </div></header>
-<nav aria-label="Presenter guide"><a href="#script">Speaker notes</a><a href="#fast">Five minutes</a><a href="#full">All slides</a><a href="#resources">Azure resources</a><a href="#reports">Evaluation reports</a><a href="#backup">Recovery &amp; cost</a></nav>
+<nav aria-label="Presenter guide"><a href="#script">Speaker notes</a><a href="#powerpoint">PowerPoint</a><a href="#fast">Five minutes</a><a href="#full">Browser exercises</a><a href="#resources">Azure resources</a><a href="#reports">Evaluation reports</a><a href="#backup">Recovery &amp; cost</a></nav>
 <main>
 <h2 id="fast">Five minutes: the ID card story</h2>
 <p>Jump to <b>7</b> using the slide number. Move through <b>11</b>, then press <b>End</b> for the pilot. These are the live button names. In replay, follow the PowerPoint labels in the <a href="#script">speaker notes</a>.</p>
@@ -114,7 +115,7 @@ audio{width:100%;height:42px;margin:12px 0;color-scheme:dark}details{margin:15px
  <p><a href="https://azure.microsoft.com/en-us/blog/continuous-improvement-comes-to-microsoft-foundry/" target="_blank" rel="noopener">Continuous improvement</a> &middot; Insights, multi-turn evaluation and Agent Optimizer were generally available. Trace annotations and the Insights-to-optimizer connection were in preview. The demo uses two hand-edited prompt versions, not an optimizer job.</p>
  <p><a href="https://learn.microsoft.com/azure/search/agentic-retrieval-how-to-retrieve" target="_blank" rel="noopener">Foundry IQ</a> &middot; SharePoint indexing was generally available; knowledge graphs and Microsoft Retriever 1 were in preview. <a href="https://learn.microsoft.com/azure/ai-services/speech-service/mai-transcribe" target="_blank" rel="noopener">MAI-Transcribe-2</a> is the model used here. <a href="https://microsoft.ai/news/introducing-mai-realtime-1/" target="_blank" rel="noopener">MAI-Realtime-1</a> had limited access. <a href="https://microsoft.ai/news/introducing-mai-licensed-weights/" target="_blank" rel="noopener">MAI Licensed Weights</a> was announced as coming soon for eligible engagements.</p>
 </details>
-<h2 id="script">Speaker notes</h2>
+<h2 id="script">Speaker notes by browser exercise</h2>
 <p>Read the plain text aloud. Follow the <b class="blue">[ACTION]</b> cues silently. Use the PowerPoint labels for replay, including browser replay. Use the browser labels for live results. The numbers describe the recordings; if a live result differs, read the result on screen.</p>
 <p class="script-links">Jump to slide: <a href="#note-1">1</a><a href="#note-2">2</a><a href="#note-3">3</a><a href="#note-4">4</a><a href="#note-5">5</a><a href="#note-6">6</a><a href="#note-7">7</a><a href="#note-8">8</a><a href="#note-9">9</a><a href="#note-10">10</a><a href="#note-11">11</a><a href="#note-12">12</a><a href="#note-13">13</a></p>
 <article id="note-1" class="panel script"><h3>01 / Who should read this?</h3>
@@ -125,11 +126,11 @@ audio{width:100%;height:42px;margin:12px 0;color-scheme:dark}details{margin:15px
 <p>These messages are fictional. We’re choosing who should help, not deciding a claim.</p>
 </article>
 <article id="note-2" class="panel script"><h3>02 / Which Microsoft AI model fits the task?</h3>
-<p>Let’s look at two different jobs in the same inbox.</p>
+<p>Each model has a different job.</p>
 <p class="cue">[ACTION] Select Decision 1.1.</p>
-<p>For a lost ID card, Decision picks the ID cards team.</p>
+<p>Decision routes the message to the ID cards team. It also accepts images.</p>
 <p class="cue">[ACTION] Select MAI Thinking 1.</p>
-<p>When the message is unclear, MAI Thinking drafts a question for staff to review.</p>
+<p>MAI Thinking drafts a question for staff. MAI Code 2 Flash can test the rule. MAI Image 2.7 Flash can edit a help graphic.</p>
 </article>
 <article id="note-3" class="panel script"><h3>03 / When should a person review the message?</h3>
 <p>Now let me choose Paperwork.</p>
@@ -141,12 +142,12 @@ audio{width:100%;height:42px;margin:12px 0;color-scheme:dark}details{margin:15px
 <p>Now a person needs to ask what the member meant. I changed the rule, not the score.</p>
 </article>
 <article id="note-4" class="panel script"><h3>04 / What changes with Managed Compute?</h3>
-<p>We pay for Decision by the token. For this open model, we pay for dedicated GPUs by the hour.</p>
+<p>We pay per token for Decision. Managed Compute is generally available for over 150 open models, billed by GPU-hour.</p>
 <p class="cue">[ACTION] Browser only: Check live quota. PowerPoint shows saved limits.</p>
 <p class="cue">[ACTION] Select Longer documents, then More requests at once.</p>
-<p>With Managed Compute, four GPUs running for eight hours use 32 GPU-hours, even when idle.</p>
+<p>Four GPUs running for eight hours use 32 GPU-hours, even when idle.</p>
 <p class="cue">[ACTION] Select US Data Zone.</p>
-<p>That limit is separate from the global one. We haven’t reserved any GPUs.</p>
+<p>The US and global limits are separate. We haven't reserved any GPUs.</p>
 </article>
 <article id="note-5" class="panel script"><h3>05 / What should staff ask next?</h3>
 <p>Let’s go back to the paperwork question.</p>
@@ -156,11 +157,11 @@ audio{width:100%;height:42px;margin:12px 0;color-scheme:dark}details{margin:15px
 <p>The lower minimum changes where the message goes. It still doesn’t tell us what the member meant.</p>
 </article>
 <article id="note-6" class="panel script"><h3>06 / Which model should answer each request?</h3>
-<p>We just chose a team. Now let’s have Foundry choose a model.</p>
+<p>We chose a team. Now Model Router Auto, in preview, chooses a model.</p>
 <p class="cue">[ACTION] PowerPoint: Replay routing | Browser: Route both prompts</p>
-<p>On the left, we need a title. On the right, we need delivery instructions.</p>
+<p>One request needs a title. The other needs delivery instructions.</p>
 <p class="cue">[ACTION] Point to the two model names.</p>
-<p>Auto can pick the same model for both. Does the reply say when the seven business days start?</p>
+<p>Auto can choose the same model twice. A named deployment lets us restrict the models and set rate limits.</p>
 </article>
 <article id="note-7" class="panel script"><h3>07 / What did the caller ask for?</h3>
 <p>Let’s listen to a simulated call about a lost ID card.</p>
@@ -178,27 +179,29 @@ audio{width:100%;height:42px;margin:12px 0;color-scheme:dark}details{margin:15px
 <p>The digital card is available today. The seven business days start when the replacement is mailed, not when it’s requested.</p>
 </article>
 <article id="note-9" class="panel script"><h3>09 / How do the policies change the reply?</h3>
-<p>Let’s see how those policies change the draft in Foundry Agent Service.</p>
+<p>Let's compare two drafts in Foundry Agent Service.</p>
 <p class="cue">[ACTION] Select With policies. Wait for the draft.</p>
-<p>See the A and B labels? They show staff where to check each instruction.</p>
+<p>Labels A and B show staff where to check each step.</p>
 <p class="cue">[ACTION] Select Without policies. Wait for the new draft.</p>
-<p>Without those sources, the agent should ask staff to verify the timing rather than guess a delivery date.</p>
+<p>Without policies, the agent should ask staff to verify the timing rather than guess.</p>
+<p class="reference">[Reference] Foundry Dev Pack and CLI (azd ai): generally available. At Ignite, Foundry on AKS was in limited preview for hosted agents and open-weight models on your own cluster.</p>
 </article>
 <article id="note-10" class="panel script"><h3>10 / Did new instructions fix the missing citations?</h3>
-<p>I kept the model, question and policies the same. I changed only the instructions.</p>
+<p>Only the instructions changed. The model, question and policies stayed the same.</p>
 <p class="cue">[ACTION] PowerPoint: Replay comparison | Browser: Run both versions</p>
-<p>In version one, I asked for a short answer. In version two, I asked for a source for each step.</p>
+<p>First I asked for a short reply. Then I asked for a source for each step.</p>
 <p class="cue">[ACTION] Point to the source counts above the two drafts.</p>
-<p>A citation makes the advice easier to check. It doesn’t prove the advice is right.</p>
+<p>Citations help staff check the advice. A preview feature lets reviewers mark errors and save corrected examples for testing.</p>
 </article>
 <article id="note-11" class="panel script"><h3>11 / How do we catch the next mistake?</h3>
-<p>How do we catch a missing citation next time?</p>
+<p>How do we catch missing citations next time?</p>
 <p class="cue">[ACTION] PowerPoint: Replay saved scores | Browser: Load saved scores</p>
-<p>These are saved Foundry results. The first draft cited neither policy. The second cited both. One simulated call also passed the task completion check.</p>
+<p>These are saved scores. The first draft cited neither policy. The second cited both. One simulated call passed.</p>
 <p class="cue">[ACTION] Select 01: Find a recurring problem.</p>
-<p>Insights helps us spot repeated mistakes.</p>
+<p>Insights groups recurring mistakes across conversations.</p>
 <p class="cue">[ACTION] Select 03: Compare changes before release.</p>
-<p>Agent Optimizer can suggest changes. We decide what to release.</p>
+<p>Agent Optimizer suggests changes. We test them before release.</p>
+<p class="reference">[Reference] In preview: expert annotations on traces, reviewed test sets, scoring guides and sending findings from Insights to Agent Optimizer. Programmed Training is in public preview.</p>
 </article>
 <article id="note-12" class="panel script"><h3>12 / When is it worth training a model?</h3>
 <p class="cue">[ACTION] Select Agent instructions.</p>
@@ -217,6 +220,41 @@ audio{width:100%;height:42px;margin:12px 0;color-scheme:dark}details{margin:15px
 <p class="cue">[ACTION] Select 95% and point to the Paperwork row.</p>
 <p>Now a person checks it first. In these four examples, one extra staff review prevented one wrong transfer.</p>
 <p>Which requests would you always want a person to review?</p>
+</article>
+<h2 id="powerpoint">PowerPoint-only slides</h2>
+<p>Open the <a href="Ignite-2026-Foundry.pptx">17-slide deck</a>. These four examples use local buttons, not live Azure requests. If you start at Microsoft IQ, use the <a href="Foundry%20-%20read%20aloud%20-%20slides%2011-17.txt">read-aloud script for slides 11&ndash;17</a> with its own introduction.</p>
+<p>Browser exercises 1&ndash;4 match PowerPoint slides 1&ndash;4. Exercises 5&ndash;7 match slides 6&ndash;8, exercise 8 matches slide 10, exercise 9 matches slide 12, and exercises 10&ndash;13 match slides 14&ndash;17.</p>
+<article id="note-14" class="panel script"><h3>05 / Which option costs less per correct transfer?</h3>
+<p>Option A looks cheaper. Both options handled the same hundred messages.</p>
+<p class="cue">[ACTION] Select Per correct transfer.</p>
+<p>Now B costs thirty-five cents per correct transfer, compared with forty cents for A.</p>
+<p class="cue">[ACTION] Point to the two budget rules.</p>
+<p>Foundry can warn us or block supported requests. These estimates do not cap the bill.</p>
+<div class="script-links"><a href="https://aka.ms/Ignite26/foundryfinops">Foundry FinOps</a><a href="https://learn.microsoft.com/azure/foundry/concepts/cost-controls">Budget coverage</a><a href="https://devblogs.microsoft.com/foundry/managed-compute-ga/">Managed Compute</a><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router">Model Router</a></div>
+</article>
+<article id="note-15" class="panel script"><h3>09 / What if the caller switches languages?</h3>
+<p>Here is a different example. One sentence in Spanish tells us the card is lost.</p>
+<p class="cue">[ACTION] Point to the Spanish sentence.</p>
+<p>Speech can recognize the language without asking the caller to choose one.</p>
+<p class="cue">[ACTION] Select After the call.</p>
+<p>For a recording, staff can check who spoke and replay the exact words.</p>
+<div class="script-links"><a href="https://aka.ms/Ignite26agentsvoicetechblog">Speech and voice agents</a><a href="https://microsoft.ai/news/microsoft-ignite-2026/">MAI models</a><a href="https://microsoft.ai/news/introducing-mai-licensed-weights/">Licensed Weights</a></div>
+</article>
+<article id="note-16" class="panel script"><h3>11 / Which source should staff use?</h3>
+<p>Microsoft IQ brings four sources together. Work IQ finds team decisions. Fabric IQ answers questions about business data.</p>
+<p class="cue">[ACTION] Select Foundry IQ.</p>
+<p>For delivery timing, we need the plan policy.</p>
+<p class="cue">[ACTION] Select Web IQ.</p>
+<p>For office hours, we can search approved public sites without sharing member details.</p>
+<div class="script-links"><a href="https://aka.ms/miq-ignitelaunchblog">Microsoft IQ</a><a href="https://aka.ms/Ignite26FIQ">Foundry IQ</a><a href="https://learn.microsoft.com/azure/search/agentic-retrieval-how-to-use-microsoft-retriever">Retriever 1</a><a href="https://aka.ms/webiqnews">Web IQ</a><a href="https://learn.microsoft.com/web-iq/">Web IQ rates</a></div>
+</article>
+<article id="note-17" class="panel script"><h3>13 / What can the agent do on its own?</h3>
+<p>A shared Toolbox gives agents the same approved policy tools.</p>
+<p class="cue">[ACTION] Select Ask the card team.</p>
+<p>The first agent can ask a specialist for the rule on digital cards.</p>
+<p class="cue">[ACTION] Select Open the portal.</p>
+<p>Here, the agent can open the help page. Staff still confirm the address and place the order.</p>
+<div class="script-links"><a href="https://aka.ms/Ignite26agentstoolsdevblog">Toolboxes</a><a href="https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/">Agent Service</a><a href="https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/">Foundry at Ignite</a><a href="https://azure.microsoft.com/en-us/blog/continuous-improvement-comes-to-microsoft-foundry/">Improvement</a></div>
 </article>
 <footer>Presenter only &nbsp;/&nbsp; Fictional member services scenario &nbsp;/&nbsp; <a href="#fast">Back to five minutes</a></footer>
 </main></body></html>

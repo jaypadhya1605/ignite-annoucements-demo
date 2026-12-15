@@ -29,6 +29,14 @@ async function render() {
         await page.locator(alternate[n]).click();
         await page.screenshot({path: path.join(dir, `${n}-alt.png`)});
       }
+      const choices = await page.locator('[data-pick]:not([aria-pressed="true"])')
+        .evaluateAll(buttons => buttons.map(b => b.dataset.pick));
+      for (const [i, key] of choices.entries()) {
+        await page.locator(`[data-pick="${key}"]`).click();
+        const visible = await page.locator('[data-view]:visible').evaluateAll(views => views.map(v => v.dataset.view));
+        if (!visible.length || visible.some(view => view !== key)) throw Error(`Slide ${n}: wrong view for ${key}`);
+        await page.screenshot({path: path.join(dir, `${n}-${i}.png`)});
+      }
       if (errors.length) throw Error(`Slide ${n}: ${errors.join('; ')}`);
     }
   } finally {

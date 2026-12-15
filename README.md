@@ -4,6 +4,16 @@ A caller has moved, lost an ID card, and needs proof of coverage today. This dem
 
 **All messages, policies and voices are fictional.** The demo never looks up a member, sends a reply, issues a card or makes a benefits decision. Do not connect it to production data.
 
+## Present from Microsoft IQ
+
+Open the [17-slide PowerPoint](Ignite-2026-Foundry.pptx) at **slide 11** and follow the [read-aloud script for slides 11–17](Foundry%20-%20read%20aloud%20-%20slides%2011-17.txt). It introduces the lost ID card example without relying on earlier slides. Follow `[ACTION]` cues silently. The script includes Ignite links and is separate from the embedded notes.
+
+Four interactive examples are PowerPoint-only: **5** Foundry FinOps, **9** multilingual speech, **11** Microsoft IQ, and **13** agent tools and permissions. The browser keeps its original 13 exercises. To switch from PowerPoint to the browser, use this mapping:
+
+| PowerPoint slide | 1–4 | 6–8 | 10 | 12 | 14–17 |
+| --- | --- | --- | --- | --- | --- |
+| Browser exercise | 1–4 | 5–7 | 8 | 9 | 10–13 |
+
 ## Start in replay mode
 
 1. Download the repository with **Code > Download ZIP** and extract it, or clone it. Keep the files together.
@@ -22,7 +32,7 @@ The server listens only on `127.0.0.1` and chooses a free port. If the browser d
 
 ## Five-minute walkthrough
 
-Jump to slide **7**. The script describes the recorded run; live wording, scores, models and timings can differ.
+Jump to browser exercise **7**. All numbers below refer to the browser. The script describes the recorded run; live wording, scores, models and timings can differ.
 
 | Slide | Browser replay / live action | What to point out |
 | --- | --- | --- |
@@ -90,10 +100,10 @@ The ready-to-use deck is included. Editing source files alone does not change th
 | Source | Purpose |
 | --- | --- |
 | [present.py](present.py) | Local navigation, fixed browser actions, Azure authentication and REST calls. |
-| [slides](slides) | Four standalone templates followed by the nine sections in `blocks.html`, `actions.js` and `experience.css`. |
+| [slides](slides) | Four standalone templates, nine browser exercises in `blocks.html`, four PowerPoint-only examples in `inserts.html`, and shared interactions and styles. |
 | [samples](samples) | Synthetic recordings, normalized replay results, fictional policies and training examples. No Azure credentials are included. |
 | [Demo Guide.html](Demo%20Guide.html) | Presenter instructions and the source of the PowerPoint speaker notes. The `cue` paragraphs become bold action prompts. |
-| [build_deck.py](build_deck.py), [render.cjs](render.cjs) | Build a new widescreen deck from the authored sources, including 13 embedded content blocks, 13 snapshots and five animated previews. No reference deck is needed. |
+| [build_deck.py](build_deck.py), [render.cjs](render.cjs) | Build a new widescreen deck from the authored sources, including 17 embedded content blocks, 17 snapshots and nine animated previews. No reference deck is needed. |
 | [rehearse.cjs](rehearse.cjs) | Browser checks for navigation, audio, layouts, replay results and optional live actions. |
 
 For authoring, use Python 3.10+, Node.js 20+ and Microsoft Edge. Run from this directory:

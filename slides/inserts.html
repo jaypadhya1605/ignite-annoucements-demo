@@ -1,0 +1,165 @@
+<!-- 14 spend 03A -->
+<header>
+<div>FinOps in Foundry</div>
+<h2>Which option costs less<br><span class="gradient">per correct transfer?</span></h2>
+<p>Both options route the same 100 messages. Divide the total cost by the number that reach the right team on the first try.</p>
+</header>
+<div class="split reveal">
+  <div class="panel stack">
+    <div class="panel-title"><h3>Member inbox</h3><span class="tag history">Fictional example</span></div>
+    <div class="segmented" aria-label="Compare routing costs">
+      <button data-pick="total" aria-pressed="true">Total cost</button><button data-pick="correct">Per correct transfer</button>
+    </div>
+    <div class="twins fill">
+      <div class="box center" data-hot="total">
+        <small>Option A</small>
+        <strong data-view="total">$30.00</strong><strong data-view="correct">$0.40</strong>
+        <div class="explain" data-view="total">25 wrong transfers</div><div class="explain" data-view="correct">$30.00 &divide; 75</div>
+        <div class="track"><div style="width:75%"></div></div>
+        <div class="muted">75 of 100 correct</div>
+      </div>
+      <div class="box center" data-hot="correct">
+        <small>Option B</small>
+        <strong data-view="total">$31.50</strong><strong data-view="correct">$0.35</strong>
+        <div class="explain" data-view="total">10 wrong transfers</div><div class="explain" data-view="correct">$31.50 &divide; 90</div>
+        <div class="track"><div style="width:90%;background:var(--violet)"></div></div>
+        <div class="muted">90 of 100 correct</div>
+      </div>
+    </div>
+    <div class="outcome" data-view="total">Option A costs $1.50 less overall.<span>How many more messages reach the right team with B?</span></div>
+    <div class="outcome direct" data-view="correct">Option B saves 5 cents per correct transfer.<span>It gets 15 more messages to the right team for $1.50 more.</span></div>
+  </div>
+  <div class="panel stack accent" style="--mx:var(--violet)">
+    <div class="panel-title"><h3>{{insights}}Foundry cost controls</h3><span class="tag preview">Public preview</span></div>
+    <div class="explain">Break down costs by project, agent and model.</div>
+    <div class="evolution-flow"><span>Project</span><b>&rarr;</b><span class="new">Agent</span><b>&rarr;</b><span>Model</span></div>
+    <div class="box center fill">
+      <small>Example budget rules</small>
+      <div class="row"><strong>At 80%</strong><span class="tag history">Alert the team</span></div>
+      <div class="track"><div style="width:80%"></div></div>
+      <div class="row"><strong>At 100%</strong><span class="tag alert">Block new requests</span></div>
+      <div class="track"><div style="width:100%;background:var(--coral)"></div></div>
+    </div>
+    <div class="callout purple">These controls estimate supported model charges. They don&rsquo;t cap the invoice or cover dedicated GPU hours.</div>
+  </div>
+</div>
+<!-- 15 multilingual 06A -->
+<header>
+<div>Speech in Foundry</div>
+<h2>What if the caller<br><span class="gradient">switches languages?</span></h2>
+<p>The caller describes a move in English, reports a lost card in Spanish and asks about digital access in English.</p>
+</header>
+<div class="split reveal">
+  <div class="panel stack">
+    <div class="panel-title"><h3>One caller, two languages</h3><span class="tag history">Illustrative transcript</span></div>
+    <div class="box center fill"><small>English</small><strong class="quote">&ldquo;I moved last week.&rdquo;</strong></div>
+    <div class="box center fill" style="background:#29243f;border-color:#70538f">
+      <small style="color:var(--violet)">Spanish</small>
+      <strong class="quote" lang="es">&ldquo;Perd&iacute; mi tarjeta.&rdquo;</strong>
+      <div class="muted">Meaning: I lost my card.</div>
+    </div>
+    <div class="box center fill"><small>English</small><strong class="quote">&ldquo;Can I use a digital card today?&rdquo;</strong></div>
+    <div class="evolution-flow"><span>New address</span><b>&rarr;</b><span class="new">Lost card</span><b>&rarr;</b><span>Digital access</span></div>
+  </div>
+  <div class="panel stack accent" style="--mx:var(--cyan)">
+    <div class="panel-title"><h3>{{models}}Azure Speech</h3><span class="tag ga">Generally available</span></div>
+    <div class="segmented" aria-label="Choose when to transcribe">
+      <button data-pick="during" aria-pressed="true">During the call</button><button data-pick="after">After the call</button>
+    </div>
+    <div class="box center fill" data-view="during">
+      <small>Real-time transcription</small>
+      <div class="reply large">50+ languages</div>
+      <div class="reply">Speech recognizes the language as the caller speaks. Staff don&rsquo;t have to choose a language first.</div>
+      <div class="muted">Check that the transcript includes the lost card.</div>
+    </div>
+    <div class="box center fill" data-view="after">
+      <small>Fast Transcription</small>
+      <div class="reply large">MAI-Transcribe-2</div>
+      <div class="reply">Transcribe a recording in any of 60 supported languages. Speaker labels separate staff from the caller.</div>
+      <div class="muted">Use word timestamps to replay the part about the card.</div>
+    </div>
+    <div class="callout purple"><div class="panel-title"><h3>Spoken replies</h3><span class="tag preview">MAI-Realtime-1 &middot; Limited preview</span></div>Foundry voice agents are generally available. MAI-Realtime-1 is a separate model that listens and speaks.</div>
+  </div>
+</div>
+<!-- 16 context 07A -->
+<header>
+<div>Microsoft IQ</div>
+<h2>Which source<br><span class="gradient">should staff use?</span></h2>
+<p>The plan sets the delivery rules. The office website lists today&rsquo;s hours.</p>
+</header>
+<div class="split reveal">
+  <div class="dev-path">
+    <div class="panel stack compact">
+      <div class="panel-title"><h3>Microsoft IQ</h3><span class="tag ga">Generally available</span></div>
+      <div class="explain">350+ connectors. Foundry agents can use the Model Context Protocol (MCP) to reach approved sources.</div>
+    </div>
+    <button class="dev-choice fill" data-pick="work"><span class="dev-no">01</span><span><h3>Work IQ</h3><p>What did the team agree to in the last meeting?</p></span></button>
+    <button class="dev-choice fill" data-pick="fabric"><span class="dev-no">02</span><span><h3>Fabric IQ</h3><p>How many replacements did we mail last month?</p></span></button>
+    <button class="dev-choice fill" data-pick="policy" aria-pressed="true"><span class="dev-no">03</span><span><h3>Foundry IQ</h3><p>When do the seven business days start?</p></span></button>
+    <button class="dev-choice fill" data-pick="public"><span class="dev-no">04</span><span><h3>Web IQ</h3><p>Is the local office open today?</p></span></button>
+  </div>
+  <div class="panel stack accent" style="--mx:var(--cyan)">
+    <div class="panel-title"><h3>{{iq}}<span data-label>Foundry IQ</span></h3><span class="tag history">Source example</span></div>
+    <div class="stack flush fill" data-view="policy">
+      <div class="box center fill"><small>Plan document &middot; Policy B</small><div class="reply large">Count seven business days from mailing, not from the request.</div><div class="explain">Cite the delivery policy so staff can check the rule.</div></div>
+      <div class="row"><strong>SharePoint indexing</strong><span class="tag ga">Generally available</span></div>
+      <div class="row"><strong>Knowledge graphs and Retriever 1</strong><span class="tag preview">Public preview</span></div>
+      <div class="callout">Graphs link related policy terms. Microsoft Retriever 1 can search the existing index without rebuilding it.</div>
+    </div>
+    <div class="stack flush fill" data-view="public">
+      <div class="box center fill"><small>Public information &middot; Office hours</small><div class="reply large">Check the office&rsquo;s own website for today&rsquo;s hours.</div><div class="explain">Limit web results to approved domains. Keep member details out of the search.</div></div>
+      <div class="row"><strong>Web IQ for Azure customers</strong><span class="tag ga">Generally available</span></div>
+      <div class="evolution-flow"><span>Web</span><span>News</span><span>Places</span><span>Weather</span></div>
+      <div class="callout">At Ignite, pricing started at $1 per 1,000 calls. Rates vary by the type of request.</div>
+    </div>
+    <div class="stack flush fill" data-view="work">
+      <div class="box center fill"><small>Team meeting &middot; Follow-up</small><div class="reply large">Check the meeting notes for who agreed to call back.</div><div class="explain">Use a conversation or document the staff member can access. Link to the original decision.</div></div>
+      <div class="evolution-flow"><span>Meeting</span><b>&rarr;</b><span class="new">Work IQ</span><b>&rarr;</b><span>Follow-up</span></div>
+      <div class="callout">A team discussion can clarify who owns the next step. It cannot change the plan&rsquo;s delivery rule.</div>
+    </div>
+    <div class="stack flush fill" data-view="fabric">
+      <div class="box center fill"><small>Operations report &middot; Monthly volume</small><div class="reply large">Count replacement cards mailed last month, not requests opened.</div><div class="explain">Use the approved reporting definition and the mailing date. Check the date range with the operations team.</div></div>
+      <div class="evolution-flow"><span>Mailing records</span><b>&rarr;</b><span class="new">Fabric IQ</span><b>&rarr;</b><span>Monthly total</span></div>
+      <div class="callout">A monthly total describes the workload. It cannot confirm whether one member&rsquo;s card has shipped.</div>
+    </div>
+  </div>
+</div>
+<!-- 17 permissions 08A -->
+<header>
+<div>Foundry Agent Service &nbsp;/&nbsp; Tools and skills</div>
+<h2>What can the agent<br><span class="gradient">do on its own?</span></h2>
+<p>In this example, the agent can look up a rule or ask another team for help. Only staff can order a replacement card.</p>
+</header>
+<div class="split reveal">
+  <div class="dev-path">
+    <button class="dev-choice" data-pick="lookup" aria-pressed="true"><span class="dev-no">01</span><span><h3>Look up a rule</h3><p>Reuse the same approved tools across agents.</p></span></button>
+    <button class="dev-choice" data-pick="delegate"><span class="dev-no">02</span><span><h3>Ask the card team</h3><p>Send a policy question to a specialist agent.</p></span></button>
+    <button class="dev-choice" data-pick="portal"><span class="dev-no">03</span><span><h3>Open the portal</h3><p>Let staff take over before an order is placed.</p></span></button>
+    <div class="panel stack compact fill">
+      <div class="panel-title"><h3>Replacement request</h3><span class="tag history">Example only</span></div>
+      <div class="evolution-flow"><span data-stage="lookup">Check policy</span><b>&rarr;</b><span data-stage="delegate">Draft reply</span><b>&rarr;</b><span data-stage="portal">Staff review</span></div>
+      <div class="explain">The agent cannot order a card or send a reply to the member.</div>
+    </div>
+  </div>
+  <div class="panel stack accent" style="--mx:var(--lime)">
+    <div class="panel-title"><h3>{{foundry}}Foundry Agent Service</h3></div>
+    <div class="stack flush fill" data-view="lookup">
+      <div class="box center fill"><small>Shared tools</small><div class="reply large">One Toolbox for the whole team</div><div class="reply">Multiple agents can use the same policy tools through one MCP endpoint.</div></div>
+      <div class="row"><strong>Web Search with Web IQ</strong><span class="tag ga">Generally available</span></div>
+      <div class="row"><strong>Skills and tool policy</strong><span class="tag preview">Public preview</span></div>
+      <div class="callout">A skill can tell the agent how to cite each policy. Tool policy limits which tools and connections it can use.</div>
+    </div>
+    <div class="stack flush fill" data-view="delegate">
+      <div class="row"><strong>Agent2Agent (A2A) tool</strong><span class="tag ga">Generally available</span></div>
+      <div class="box center fill"><small>Question for the card team</small><div class="reply large">&ldquo;Can a member use a digital card while waiting for the replacement?&rdquo;</div><div class="explain">The A2A tool can ask another compatible agent for the policy and its source.</div></div>
+      <div class="row"><strong>External agent registration</strong><span class="tag ga">Generally available</span></div>
+      <div class="callout">Register an external agent to monitor its work in Foundry. Registration alone does not call the agent.</div>
+    </div>
+    <div class="stack flush fill" data-view="portal">
+      <div class="row"><strong>Browser Automation</strong><span class="tag ga">Generally available</span></div>
+      <div class="box center fill"><small>Portal access &middot; Example rule</small><div class="reply large">Staff confirm the address and submit the order.</div><div class="explain">The agent can open the help page. Staff can watch the browser session and take control.</div></div>
+      <div class="row"><strong>Hosted agent network controls</strong><span class="tag ga">Generally available</span></div>
+      <div class="callout">Restrict outbound connections to approved sites. Keep permission to submit orders with staff.</div>
+    </div>
+  </div>
+</div>
