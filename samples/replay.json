@@ -1,0 +1,161 @@
+{
+  "clarify": {
+    "decision": {
+      "choice": "claim",
+      "probabilities": {
+        "card": 0.001619995482146928,
+        "claim": 0.9100113455832649,
+        "review": 0.08836865893458809
+      }
+    },
+    "draft": {
+      "model": "mai-thinking-1",
+      "answer": "Are you referring to a claim or another form?",
+      "tokens": 260,
+      "ms": 5359
+    }
+  },
+  "router": [
+    {
+      "model": "FW-GLM-5.3-Flash",
+      "answer": "Lost Member ID Card",
+      "tokens": 250,
+      "ms": 5352
+    },
+    {
+      "model": "FW-GLM-5.3-Flash",
+      "answer": "First, confirm the new mailing address. Next, request a card. Digital access is available today. The physical card follows by mail; allow up to 7 business days.",
+      "tokens": 733,
+      "ms": 7335
+    }
+  ],
+  "audio": {
+    "text": "I moved and lost my ID card. Can I use a digital card today, and when will a replacement arrive?",
+    "ms": 6370
+  },
+  "knowledge": {
+    "docs": [
+      {
+        "id": "A",
+        "title": "Address changes",
+        "text": "After a move, confirm your mailing address in Profile before requesting a replacement ID card."
+      },
+      {
+        "id": "B",
+        "title": "Card access and delivery",
+        "text": "Open Cards for a digital ID card today. Request a replacement under Cards. Allow 7 business days after mailing."
+      }
+    ],
+    "ms": 145
+  },
+  "agent": {
+    "draft": {
+      "text": "First, confirm your mailing address in Profile before requesting a replacement ID card.[A] Then request it under Cards.[B] Digital access: Open Cards to use a digital ID card today.[B] Timing: Allow 7 business days after the replacement is mailed.[B]",
+      "model": "Prompt agent",
+      "version": "2",
+      "tokens": 322
+    },
+    "docs": [
+      {
+        "id": "A",
+        "title": "Address changes",
+        "text": "After a move, confirm your mailing address in Profile before requesting a replacement ID card."
+      },
+      {
+        "id": "B",
+        "title": "Card access and delivery",
+        "text": "Open Cards for a digital ID card today. Request a replacement under Cards. Allow 7 business days after mailing."
+      }
+    ],
+    "question": "I moved and lost my ID card. Can I use a digital card today, and when will a replacement arrive?"
+  },
+  "no-policy": {
+    "text": "Staff must first verify address-update requirements before any replacement-card request. Digital access: staff must verify whether a digital card is available today. Timing: staff must verify the replacement timeframe and what event starts that clock.",
+    "model": "Prompt agent",
+    "version": "2",
+    "tokens": 321
+  },
+  "improve": [
+    {
+      "text": "Confirm address in Profile; Cards provides a digital ID today, with replacement arriving 7 business days after mailing.",
+      "model": "Prompt agent",
+      "version": "1",
+      "tokens": 325
+    },
+    {
+      "text": "First, confirm your mailing address in Profile before requesting a replacement ID card.[A]\n\nDigital access: Open Cards to use a digital ID card today.[B]\n\nTiming: Request a replacement under Cards.[B] Allow 7 business days after mailing; mailing starts the clock.[B]",
+      "model": "Prompt agent",
+      "version": "2",
+      "tokens": 385
+    }
+  ],
+  "evidence": {
+    "markers": {
+      "1": [
+        false,
+        false
+      ],
+      "2": [
+        true,
+        true
+      ]
+    },
+    "callPassed": true,
+    "judge": "Audio evaluator"
+  },
+  "tuning": {
+    "counts": {
+      "card": 4,
+      "claim": 4,
+      "review": 4
+    },
+    "status": "processed",
+    "name": "ignite26-routing.jsonl"
+  },
+  "pilot": [
+    {
+      "case": "card",
+      "message": "I lost my member ID card. Can you mail me a new one?",
+      "expected": "card",
+      "choice": "card",
+      "probabilities": {
+        "card": 0.9988026940247318,
+        "claim": 0.00043667944511712343,
+        "review": 0.0007606265301511018
+      }
+    },
+    {
+      "case": "claim",
+      "message": "Has the claim I submitted been processed?",
+      "expected": "claim",
+      "choice": "claim",
+      "probabilities": {
+        "card": 0.00027716140389354925,
+        "claim": 0.9989551226284323,
+        "review": 0.000767715967674178
+      }
+    },
+    {
+      "case": "paper",
+      "message": "Did the paperwork from my last visit go through?",
+      "expected": "review",
+      "choice": "claim",
+      "probabilities": {
+        "card": 0.001619995482146928,
+        "claim": 0.9100113455832649,
+        "review": 0.08836865893458809
+      }
+    },
+    {
+      "case": "letter",
+      "message": "I got a letter and I am not sure what to do next.",
+      "expected": "review",
+      "choice": "review",
+      "probabilities": {
+        "card": 0.00014841864755653174,
+        "claim": 0.0004960786309080479,
+        "review": 0.9993555027215355
+      }
+    }
+  ]
+}

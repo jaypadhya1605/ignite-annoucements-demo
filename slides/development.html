@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changes with Managed Compute?</title>
+<style>
+:root{--bg:#080d1e;--panel:#111a32;--panel-2:#16203b;--line:#2c3853;--text:#f6f8ff;--muted:#b1bfd8;--cyan:#65ddff;--blue:#78a9ff;--violet:#bc9cff;--pink:#ff8cc8;--lime:#b1ef75;--coral:#ffb08e;--radius:22px;--shadow:0 24px 70px #0005;font-family:"Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:auto}
+body{margin:0;color:var(--text);min-height:810px}
+button{font:inherit}
+button{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.42}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:5px}
+h1,h2,h3,p{margin-top:0}
+h1,h2{letter-spacing:-.045em;line-height:1.06}
+h1{font-size:clamp(54px,89.28px,88px);margin-bottom:25px}
+h2{font-size:clamp(34px,48.96px,48px);margin-bottom:12px;max-width:1150px}
+h1[tabindex]:focus-visible,h2[tabindex]:focus-visible{outline:none}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.025em}
+p{line-height:1.6}
+small{line-height:1.5}
+.gradient{background:linear-gradient(105deg,#65ddff 5%,#b6a0ff 55%,#ff8cc8);color:var(--cyan);background-clip:text;-webkit-text-fill-color:transparent}
+.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";display:block;width:26px;height:2px;background:currentColor}
+.lead{color:var(--muted);font-size:clamp(16px,18.72px,18px);max-width:960px;line-height:1.5;margin-bottom:22px}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.product-icon{width:40px;height:40px;object-fit:contain;flex-shrink:0;background:#edf1ff;border-radius:10px;padding:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;line-height:1.35;padding:5px 8px;border-radius:7px;border:1px solid var(--line);font-weight:700;letter-spacing:.02em;white-space:nowrap;background:#19233a;color:var(--muted)}
+.tag.ga{color:var(--lime);background:#1b3226;border-color:#355b3e}
+.tag.preview,.tag.whatif{color:var(--violet);background:#2a2145;border-color:#554674}
+.tag.history{color:var(--cyan);background:#142f3c;border-color:#315b6d}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.scene{padding:27px clamp(20px,57.6px,64px) 24px;max-width:1470px;margin:auto;min-height:calc(810px - 146px);position:relative}
+.scene::before{content:"";pointer-events:none;position:absolute;top:0;right:0;width:70%;height:420px;z-index:-1;background:radial-gradient(ellipse at 80% 25%,#392c6b4a,transparent 65%)}
+.scene.entering .scene-head,.scene.entering .reveal{animation:arrive .65s both}
+.scene.entering .reveal:nth-child(2){animation-delay:.08s}
+.scene.entering .reveal:nth-child(3){animation-delay:.15s}
+.scene-head{margin-bottom:19px}
+.scene-head .lead{margin-bottom:12px}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.panel{background:linear-gradient(145deg,#17213b,#0e172d);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
+.panel p:last-child{margin-bottom:0}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.panel-title h3{font-size:18px;margin:0}
+.callout{border-left:3px solid var(--cyan);padding:11px 15px;background:#16334a52;border-radius:0 12px 12px 0;font-size:13px;color:#d6e8ff;line-height:1.55}
+.callout.purple{border-color:var(--violet);background:#35295452}
+@keyframes mesh-grow{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.evolution-flow{display:flex;align-items:stretch;gap:7px;margin:17px 0;flex-wrap:wrap}
+.evolution-flow span{flex:1;min-width:72px;padding:12px 8px;border:1px solid #4a627e;border-radius:10px;background:#14283e;text-align:center;font-size:11px;line-height:1.5}
+.evolution-flow span.new{border:1px dashed var(--violet);background:#34284c;color:#e3cfff;animation:mesh-grow .4s both}
+.evolution-flow b{align-self:center;font-weight:400;color:var(--cyan)}
+.delivery-caption{font-size:11px;color:var(--muted);margin-bottom:0}
+.delivery-panel{padding:14px}
+.delivery-panel .panel-title h3{font-size:16px}
+.delivery-panel .evolution-flow{gap:5px;margin:12px 0}
+.delivery-panel .evolution-flow span{padding:9px 6px}
+#development .dev-choice{padding:12px 16px}
+#development .dev-choice h3{font-size:18px}
+#development .dev-path{gap:10px}
+#development #dev-detail{padding:16px}
+#development #dev-detail>h3{font-size:25px;margin:12px 0}
+#development #dev-detail>p{font-size:13px;line-height:1.45}
+#development .data-stack{gap:8px;margin:12px 0}
+#development .data-product{padding:8px;gap:10px}
+#development .data-product .product-icon{width:32px;height:32px}
+#development .data-product h3{font-size:14px;margin:0 0 4px}
+#development .data-product p{font-size:11px;margin:0}
+.dev-path{display:flex;flex-direction:column;gap:14px}
+.dev-choice{text-align:left;border:1px solid var(--line);border-radius:15px;background:#17213a;color:var(--text);padding:20px;display:flex;gap:18px;align-items:center}
+.dev-choice[aria-pressed="true"]{border-color:var(--coral);background:#30283a}
+.dev-choice .dev-no{font-size:31px;font-weight:750;letter-spacing:-.03em;color:var(--coral);width:38px;flex-shrink:0}
+.dev-choice h3{font-size:20px;margin:0 0 4px}
+.dev-choice p{font-size:12px;margin:0;color:var(--muted)}
+.data-stack{display:flex;flex-direction:column;gap:12px;margin:21px 0}
+.data-product{border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;align-items:center;gap:14px;background:#0d172b}
+.data-product h3{font-size:15px;margin:0 0 4px}
+.data-product p{font-size:11px;margin:0;color:var(--muted)}
+.data-product .tag{margin-left:auto}
+#dev-detail>h3{font-size:29px;margin:17px 0}
+#dev-detail>p{color:var(--muted);font-size:14px}
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.scene:not(.hero){padding-top:22px;padding-bottom:17px}
+.scene-head{margin-bottom:15px}
+.scene-head .eyebrow{font-size:11px;margin-bottom:10px}
+.scene-head h2{font-size:44px;margin-bottom:10px}
+.scene-head .lead{font-size:17px;line-height:1.45;max-width:1100px}
+.panel{padding:18px}
+.panel-title{margin-bottom:14px}
+html,body{width:100%;height:100%;margin:0;min-height:0;overflow:hidden}
+.slide-frame{position:absolute;left:50%;top:50%;width:1440px;height:810px;transform:translate(-50%,-50%) scale(var(--fit,1));overflow:hidden}
+.slide-frame>.scene{min-height:0;height:100%}
+.slide-frame>.scene{display:flex;flex-direction:column}
+.slide-frame>.scene>:not(.scene-head){zoom:1.26}
+.slide-frame>.scene>.reveal{flex:1;min-height:0;align-items:stretch}
+#development #dev-detail{display:flex;flex-direction:column;justify-content:center}
+#development .delivery-panel{flex:1}
+.btn{border:1px solid var(--line);color:var(--text);background:var(--panel);padding:11px 16px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:600;transition:border-color .2s,background .2s;text-decoration:none;min-height:42px}
+.btn:hover:not(:disabled){border-color:var(--cyan);background:#1d2944}
+.btn.primary{background:linear-gradient(110deg,#85e6ff,#aaa6ff);border-color:transparent;color:#0b1630;box-shadow:0 6px 32px #65ddff24}
+.btn.primary:hover{background:linear-gradient(110deg,#b9f1ff,#c9c6ff)}
+.segmented{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#090f22;border:1px solid var(--line);margin-bottom:15px;max-width:100%;flex-wrap:wrap}
+.segmented button{background:transparent;border:0;color:var(--muted);border-radius:8px;padding:9px 13px;min-height:38px;font-size:13px;font-weight:600}
+.segmented button[aria-pressed="true"]{background:#263754;color:#fff}
+
+[hidden]{display:none!important}
+#development .dev-path{gap:13px}
+#development .dev-choice{padding:16px 18px}
+#development .dev-choice p{font-size:13px}
+#development .delivery-panel{display:flex;flex-direction:column;justify-content:center;padding:16px}
+#development .delivery-caption{font-size:13px}
+#development .evolution-flow span{font-size:13px;display:grid;place-content:center;padding:10px 6px}
+#development #dev-detail{padding:23px;align-items:flex-start}
+#development #dev-detail>p{font-size:15px;margin-bottom:18px}
+#development .callout{font-size:14px;width:100%}
+#development .callout strong{font-size:15px}
+#development #dev-detail #scope-note{font-size:13px;margin:14px 0}
+
+.scene-head h2{padding-bottom:7px;margin-bottom:3px}
+</style>
+</head>
+<body>
+<div class="slide-frame">
+  <section class="scene entering" id="development" data-title="Managed Compute" aria-labelledby="development-title">
+    <div class="scene-head">
+      <div class="eyebrow">03 / Foundry Managed Compute</div>
+      <h2 id="development-title" tabindex="-1">What changes with<br><span class="gradient">Managed Compute?</span></h2>
+      <p class="lead">Decision 1.1 uses token pricing. For an open model such as Qwen3-32B, Foundry can run dedicated GPUs billed by the hour.</p>
+    </div>
+    <div class="split reveal">
+      <div class="dev-path" aria-label="Compare deployment sizes">
+        <button class="dev-choice controls" data-dev="short" aria-pressed="true"><span class="dev-no">01</span><span><h3>Short messages</h3><p>40,000-token limit &middot; 1 model instance &middot; 1 H100</p></span></button>
+        <button class="dev-choice controls" data-dev="long" aria-pressed="false"><span class="dev-no">02</span><span><h3>Longer documents</h3><p>128,000-token limit &middot; 1 model instance &middot; 2 H100s</p></span></button>
+        <button class="dev-choice controls" data-dev="scale" aria-pressed="false"><span class="dev-no">03</span><span><h3>More requests at once</h3><p>128,000-token limit &middot; 2 model instances &middot; 4 H100s</p></span></button>
+        <div class="panel delivery-panel">
+          <div class="panel-title"><h3>Qwen3-32B deployment</h3><span class="tag whatif">Sizing example</span></div>
+          <div class="evolution-flow" id="delivery-flow"></div>
+          <p class="delivery-caption">You choose the template and instance count. Microsoft runs and patches the software that serves the model.</p>
+        </div>
+      </div>
+      <div class="panel" id="dev-detail" aria-live="polite">
+        <div class="tags"><span class="tag ga">Generally available</span><span class="tag history" id="quota-source"></span></div>
+        <h3 id="size"></h3>
+        <p id="hours"></p>
+        <div class="segmented controls" aria-label="Processing scope">
+          <button data-scope="global" aria-pressed="true">Global</button>
+          <button data-scope="us" aria-pressed="false">US Data Zone</button>
+        </div>
+        <div class="callout purple">
+          <strong id="quota"></strong>
+          <div id="headroom"></div>
+        </div>
+        <p id="scope-note"></p>
+        <div><button id="refresh" class="btn primary">Check live quota</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+"use strict";
+function setPressed(selector, attribute, value) {
+        all(selector).forEach((button) => button.setAttribute("aria-pressed", String(button.dataset[attribute] === String(value))));
+      }
+function element(tag, text, className) {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (className) node.className = className;
+        return node;
+      }
+
+const byId = (id) => document.getElementById(id);
+const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const live = typeof window.runFoundry === "function";
+const sizes = {short:["40K",1,1],long:["128K",2,1],scale:["128K",2,2]};
+let template = "short", scope = "global";
+let quota = live ? null : {global:8,us:0};
+const refresh = byId("refresh");
+refresh.hidden = !live;
+function render() {
+  setPressed("[data-dev]","dev",template);
+  setPressed("[data-scope]","scope",scope);
+  const [length,per,copies] = sizes[template];
+  const total = per*copies;
+  const flow = [];
+  ["Hugging Face",length+" template",copies+" instance"+(copies>1?"s":""),total+" GPU"+(total>1?"s":"")].forEach((label,i)=>{
+    if(i) flow.push(element("b","\u2192"));
+    flow.push(element("span",label,i===1||i===3?"new":""));
+  });
+  byId("delivery-flow").replaceChildren(...flow);
+  byId("size").textContent = `${total} H100 GPU${total>1?"s":""} for ${copies} instance${copies>1?"s":""}`;
+  byId("hours").textContent = `${per} GPU${per>1?"s":""} per instance. Eight hours would use ${total*8}\u00a0GPU\u2011hours, even with no requests.`;
+  byId("quota-source").textContent = !live ? "Demo quota \u00b7 Dec 14, 2026" : quota ? "Live demo quota" : "Demo subscription";
+  const available = quota?.[scope];
+  byId("quota").textContent = !quota ? "No quota check yet" : `${scope==="global"?"Global":"US Data Zone"}: ${available} H100${available===1?"":"s"} available under quota`;
+  byId("headroom").textContent = !quota ? "Read quota without starting any GPUs." : available >= total ?
+    `This example fits the quota. It would leave ${available-total} unused. Hardware availability can still vary.` :
+    `This example needs ${total-available} more. Request quota in the required scope before deploying.`;
+  byId("scope-note").textContent = scope==="us" ? "US Data Zone keeps processing in the US. Global quota does not count toward this limit." : "Global processing can use supported regions worldwide. This check does not reserve GPUs.";
+}
+all("[data-dev]").forEach(b=>b.addEventListener("click",()=>{template=b.dataset.dev;render();}));
+all("[data-scope]").forEach(b=>b.addEventListener("click",()=>{scope=b.dataset.scope;render();}));
+refresh.addEventListener("click",async()=>{
+  refresh.disabled=true;
+  refresh.textContent="Checking...";
+  quota=null;
+  render();
+  try {
+    quota=await window.runFoundry("quota");
+    render();
+  } catch (err) {
+    byId("quota").textContent="Quota unavailable";
+    byId("headroom").textContent=err.message;
+  } finally {
+    refresh.textContent="Check live quota";
+    refresh.disabled=false;
+  }
+});
+render();
+const fit = () => document.documentElement.style.setProperty("--fit", String(Math.min(innerWidth / 1440, innerHeight / 810)));
+addEventListener("resize", fit);
+fit();
+})();
+</script>
+</body>
+</html>

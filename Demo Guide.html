@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Foundry at Ignite 2026 | Presenter guide</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:5em}body{margin:0;background:#080d1e;color:#f6f8ff;font:16px/1.5 "Segoe UI",sans-serif}main,nav,.top{max-width:1130px;margin:auto;padding:0 28px}
+header{background:radial-gradient(ellipse at 90% 20%,#392c6b60,transparent 60%);padding:36px 0 18px}
+nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 26px;padding-block:14px;background:#080d1ef5;border-bottom:1px solid #2c3853}
+a{color:#7ddfff;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#fff}nav a{font-size:15px;font-weight:600;text-decoration:none}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.16;margin:0 0 .48em}h1{font-size:clamp(30px,4vw,44px)}h2{font-size:28px;margin-top:1.35em}h3{font-size:20px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.17em;color:#65ddff;font-weight:700;margin-bottom:12px}
+p{margin:7px 0 12px}b,strong{font-weight:650}p,td,li{color:#ced8ec}p b,td b,li b{color:#f6f8ff}
+li{padding-bottom:6px}ol,ul{padding-left:23px;margin:6px 0}code{font-size:.94em;white-space:normal;overflow-wrap:anywhere;color:#bdccff}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.panel,.item,details{border-radius:16px;background:linear-gradient(145deg,#17213b,#0e172d);border:1px solid #2c3853;padding:19px 22px}
+.hero .panel:last-child{border-color:#455477}.panel p:last-child,.item p:last-child,details p:last-child{margin:0}
+.chip{display:inline-block;margin-right:6px;border:1px solid #355b3e;background:#1b3226;border-radius:7px;font-size:12px;font-weight:650;color:#b1ef75;padding:3px 9px;letter-spacing:.02em;white-space:nowrap}
+.chip.off{color:#c6aaff;background:#2a2145;border-color:#554674}.blue{color:#65ddff}.lime{color:#b1ef75}.soft{font-size:14px;color:#b1bfd8}
+.short{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:15px 0}
+.short .item{padding:17px}.item a{font-size:14px;font-weight:650;text-decoration:none}.item h3{margin:7px 0 4px}
+.script-links{display:flex;flex-wrap:wrap;gap:8px 18px}.script-links a{font-weight:650}
+.script{margin:16px 0}.script p{color:#f6f8ff;font-size:19px;max-width:72ch}.script .cue{color:#65ddff;font-size:16px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid #30405e;text-align:left;vertical-align:top;padding:14px 12px}thead{background:#17213b}
+tbody th{font-size:16px;min-width:136px}th .n{color:#65ddff;display:block;font-size:13px;letter-spacing:.05em;margin-bottom:3px}td{overflow-wrap:anywhere}
+.walk td:nth-child(2){width:34%}.walk td:last-child{width:47%}tr:target{background:#192944}tbody tr:hover{background:#17213b99}
+strong.key{color:#fff;background:#253651;padding:1px 6px;border-radius:5px;font-size:15px;white-space:nowrap}
+blockquote{padding:10px 14px;margin:14px 0;background:#16334a52;border-left:3px solid #65ddff;color:#e4edff;border-radius:0 10px 10px 0}
+audio{width:100%;height:42px;margin:12px 0;color-scheme:dark}details{margin:15px 0}summary{cursor:pointer;font-weight:650;color:#f6f8ff}footer{color:#b1bfd8;margin:30px 0 55px}
+@media(max-width:790px){main,nav{padding-inline:15px}.hero{grid-template-columns:1fr}.short{grid-template-columns:1fr 1fr}table,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:1px solid #30405e;padding:13px 0}.walk td:nth-child(2),.walk td:last-child{width:auto}th,td{border:0;padding:4px 6px}th .n{display:inline;margin-right:8px}nav{gap:6px 18px}}
+@media(max-width:490px){.short{grid-template-columns:1fr}nav{position:static}}
+@media print{body{font:11pt/1.35 "Segoe UI",sans-serif}body,header,.panel,details,.item,thead,blockquote,.chip,.key{background:white!important}*{color:#151c30!important}nav,audio{display:none}main{padding:0}header{padding:0}tr,.panel,.item,blockquote{break-inside:avoid}th,td{padding:8px}.panel,.item{padding:12px}#full,#resources{break-before:page}h2,h3{break-after:avoid}table{font-size:10.5pt}a{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="eyebrow">Microsoft Ignite 2026 &nbsp; / &nbsp; Presenter guide &nbsp; / &nbsp; 13 slides</div>
+<h1>From a lost ID card to a <span class="blue">cited reply</span></h1>
+<div class="hero">
+  <section class="panel"><h3>Start the demo</h3>
+    <ol>
+      <li>Extract the whole project first. With Python 3.10 or later installed, double-click <b>Start Demo.cmd</b> on Windows or run <code>python present.py</code>. Keep the launcher open. For live mode, configure your own Azure resources first.</li>
+      <li>Share the browser window and enable <b>Include sound</b>. Press <strong class="key">F11</strong>. Use the <b>slide number</b> in the top right to jump, or use the left and right arrows. Home goes to 1; End goes to 13.</li>
+      <li>In live mode, try <b>7 &rarr; Play call</b>, then <b>9 &rarr; With policies</b>. Expect a reply with [A] and [B]. Go back to the opening slide.</li>
+    </ol>
+  </section>
+  <section class="panel"><h3>Keep the guide on your screen</h3>
+    <p><span class="chip">Live</span> The browser calls Azure only when you run an exercise. The examples use fictional data. No claim or card action is taken.</p>
+    <p><span class="chip off">Replay</span> Without a local configuration the browser shows <b>Replay only</b>. With Azure configured, select <b>Replay</b> or <b>Switch to live</b> at the top right. PowerPoint shows recorded results.</p>
+    <p><a href="#script">Open the speaker script</a></p>
+  </section>
+</div>
+</div></header>
+<nav aria-label="Presenter guide"><a href="#script">Speaker notes</a><a href="#fast">Five minutes</a><a href="#full">All slides</a><a href="#resources">Azure resources</a><a href="#reports">Evaluation reports</a><a href="#backup">Recovery &amp; cost</a></nav>
+<main>
+<h2 id="fast">Five minutes: the ID card story</h2>
+<p>Jump to <b>7</b> using the slide number. Move through <b>11</b>, then press <b>End</b> for the pilot. These are the live button names. In replay, follow the PowerPoint labels in the <a href="#script">speaker notes</a>.</p>
+<div class="short">
+ <article class="item"><a href="#s7">0:00 &nbsp;/&nbsp; Slide 7</a><h3>Listen to the call</h3><p><b>Play call &rarr; Transcribe.</b> Listen for the move, the digital card and delivery.</p></article>
+ <article class="item"><a href="#s8">0:35 &nbsp;/&nbsp; Slide 8</a><h3>Find the policy</h3><p><b>Find policies &rarr; A &rarr; B.</b> Seven business days start after mailing, not after the request.</p></article>
+ <article class="item"><a href="#s9">1:10 &nbsp;/&nbsp; Slide 9</a><h3>Take the sources away</h3><p><b>With policies &rarr; Without policies.</b> Does the agent ask staff to verify the timing?</p></article>
+ <article class="item"><a href="#s10">2:15 &nbsp;/&nbsp; Slide 10</a><h3>Fix one mistake</h3><p><b>Run both versions.</b> Compare [A] and [B] in the two drafts. Check the wording too.</p></article>
+ <article class="item"><a href="#s11">3:00 &nbsp;/&nbsp; Slide 11</a><h3>Show saved evidence</h3><p><b>Load saved scores.</b> The revised draft cites both sources. The spoken reply passed one call evaluation.</p></article>
+ <article class="item"><a href="#s13">3:55 &nbsp;/&nbsp; Slide 13</a><h3>Choose a pilot rule</h3><p><b>Run four cases &rarr; 95%.</b> Ask whether one fewer wrong transfer is worth one more review.</p></article>
+</div>
+<blockquote>&ldquo;I moved and lost my ID card. Can I use a digital card today, and when will a replacement arrive?&rdquo;<br><span class="soft">Fictional call and policies. The answer is for staff review, not a real benefit or delivery promise.</span></blockquote>
+<h2 id="full">Full walkthrough &nbsp;<span class="soft">About 12&ndash;15 minutes</span></h2>
+<p>For the exact words to say, use the <a href="#script">speaker notes</a>. Match the slide number in the browser, not the smaller topic number above each title.</p>
+<table class="walk">
+<thead><tr><th>Slide</th><th>Click in the browser</th><th>What to say or check</th></tr></thead>
+<tbody>
+<tr id="s1"><th><span class="n">01 / Opening</span>Ask the room</th><td>Read the paperwork message. Pause before advancing.</td><td>&ldquo;Which team would you send this to? What if the paperwork wasn&rsquo;t a claim?&rdquo; The task is routing, not a coverage decision.</td></tr>
+<tr id="s2"><th><span class="n">02 / Models</span>Choose the output</th><td>Choose <b>Decision 1.1</b>, then <b>MAI Thinking 1</b>. Optional: <b>Tour the lineup</b>.</td><td>Decision picks a team. Thinking drafts a question. Code 2 Flash and Image 2.7 illustrate other tasks. This slide is a recorded or illustrative comparison, not four live calls.</td></tr>
+<tr id="s3"><th><span class="n">03 / Routing</span>Change the rule</th><td><b>Paperwork &rarr; Run live &rarr; Set to 95%</b>. Also try <b>Lost ID card</b> and <b>Vague letter</b>; run each separately.</td><td>The recorded Claims score was <b>91.00%</b>. At 80% the app routes it. At 95% it asks staff to clarify. Only the rule changed. If the live score differs, move the slider above and below that score. A top choice of staff review always stays with staff.</td></tr>
+<tr id="s4"><th><span class="n">04 / Compute</span>Compare costs</th><td><b>Check live quota &rarr; Longer documents &rarr; More requests at once</b>. Switch <b>Global</b> to <b>US Data Zone</b>.</td><td>Decision uses token pricing. The separate open-model example needs 4 H100 GPUs for 2 instances: 8 hours would use <b>32 GPU-hours</b>, even if idle. The recorded quota was 8 global and 0 in the US zone. Quota is not a reservation or a guarantee of capacity. No GPUs start here.</td></tr>
+<tr id="s5"><th><span class="n">05 / MAI</span>Draft a question</th><td><b>Run both models</b>. Compare <b>95%</b> and <b>80%</b>.</td><td>Decision 1.1 returns team scores. MAI Thinking 1 drafts a neutral question. The recording asks, &ldquo;Are you referring to a claim or another form?&rdquo; Staff decide whether to use it.</td></tr>
+<tr id="s6"><th><span class="n">06 / Auto</span>Route the model</th><td><b>Route both prompts</b>. Compare the model names, total tokens and elapsed seconds.</td><td>Slide 3 chose a team; Auto chooses a model. Both recorded requests used <b>FW-GLM-5.3-Flash</b>. The short title used 250 tokens; the reply used 733. The longer reply omitted &ldquo;after mailing.&rdquo; Look for that detail in the live result. Timings are for this computer, not a benchmark.</td></tr>
+<tr id="s7"><th><span class="n">07 / Speech</span>Hear the request</th><td><b>Play call</b>, then <b>Transcribe</b>. Share computer sound.</td><td>MAI-Transcribe-2 transcribes a fixed 6.4-second synthetic clip, not microphone input. Check all three details. The word badges are not accuracy scores. MAI-Realtime-1 is separate and is not running.</td></tr>
+<tr id="s8"><th><span class="n">08 / Foundry IQ</span>Check the source</th><td><b>Find policies</b>. Select <b>A</b> and <b>B</b> to highlight the two excerpts.</td><td><b>[A]</b> Confirm the mailing address in Profile before requesting a replacement. <b>[B]</b> Open Cards for a digital card today. Allow seven business days after mailing. The presenter passes the actual results to the agent on slide 9.</td></tr>
+<tr id="s9"><th><span class="n">09 / Agent Service</span>Compare replies</th><td><b>With policies</b>. Wait for the answer, then choose <b>Without policies</b>.</td><td>The first button runs speech &rarr; IQ retrieval &rarr; version 2 of the prompt agent. The second sends the fixed question as text without sources. A safe draft should ask for staff verification rather than invent a date. If it invents one, make that the next test case.</td></tr>
+<tr id="s10"><th><span class="n">10 / Improvement</span>Compare versions</th><td><b>Run both versions</b>. Point to the citation counts and read one sentence from each side.</td><td>These are fresh drafts from the same model with the same evidence. Version 1 prioritizes brevity; version 2 asks for steps and citations. The instructions were changed manually. The badges check words and labels locally, not factual correctness.</td></tr>
+<tr id="s11"><th><span class="n">11 / Evaluation</span>Read saved scores</th><td><b>Load saved scores</b>. Then select <b>01</b> and <b>03</b>. Optional: open the <a href="#reports">sample results and recording</a>.</td><td>This reads two prior Foundry runs, not a grade for the reply just generated. Saved text: 0/2 labels versus 2/2. The full audio call passed task completion. Insights can identify repeat issues; Agent Optimizer can propose changes. A person decides what to release.</td></tr>
+<tr id="s12"><th><span class="n">12 / Customization</span>Inspect examples</th><td><b>Inspect training file</b>. Select <b>Agent instructions</b>, <b>Fine-tuning</b>, then <b>MAI Licensed Weights</b>.</td><td>Foundry has processed 12 fictional examples: four per label. The presenter counts labels from the stored file. This is data preparation, not a trained model. Keep changing policies in retrieval. Licensed Weights is an announcement, not a deployment here.</td></tr>
+<tr id="s13"><th><span class="n">13 / Pilot</span>Decide what to test</th><td><b>Run four cases</b> at <b>80%</b>, then choose <b>95%</b>. Follow the paperwork row.</td><td>The same scores drive both rules. The recorded result went from <b>1 to 0 wrong transfers</b> and <b>1 to 2 staff reviews</b>. This is not an accuracy estimate. Ask for a larger, staff-labeled ID card sample before choosing a threshold.</td></tr>
+</tbody></table>
+<h2 id="resources">Live demo resources</h2>
+<p>Use your own <a href="https://portal.azure.com/">Azure subscription</a> and <a href="https://ai.azure.com/">Foundry project</a>. See <a href="README.md">the setup instructions</a> for the optional live exercises. The recorded examples need no account.</p>
+<h2 id="reports">What the saved results mean</h2>
+<div class="hero">
+ <div class="panel"><h3>Text: source labels A and B</h3>
+   <p>The first draft cited neither source. The second cited both. The checks only count labels. A person must still check each policy and the date.</p>
+ </div>
+ <div class="panel"><h3>Audio: full-call task completion</h3>
+   <p>Listen to the fictional question and a spoken version of the saved reply.</p>
+   <audio controls preload="metadata" aria-label="Synthetic two-voice call" src="samples/conversation.wav"></audio>
+   <p class="soft">One simulated conversation passed. This does not establish performance across calls.</p>
+ </div>
+</div>
+<h2 id="backup">If a call stalls or Azure sign-in expires</h2>
+<ol>
+ <li>Switch to <b>Replay</b> at the top right. It keeps the same slide and stays in replay as you navigate. Say, &ldquo;This is a recorded Azure run.&rdquo; A failed live request never substitutes a recording automatically.</li>
+ <li>If the browser does not open, use the address printed in the launcher. If the launcher is unavailable, open <b>Ignite-2026-Foundry.pptx</b> and start Slide Show. Recorded visuals are embedded; interactive controls depend on PowerPoint content-block support.</li>
+ <li>For an access error, use the <a href="https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively" target="_blank" rel="noopener">Azure CLI sign-in</a> for the subscription in <code>demo.local.json</code>. If the service reports a rate limit, wait one minute before retrying. If PowerPoint holds a lock, save and close this deck before reopening the launcher.</li>
+ <li>At the end, press <b>F11</b> to leave full screen. Stop the local presenter with <b>Ctrl+C</b> in its launcher window. This stops the browser demo, not the Azure resources.</li>
+</ol>
+<details><summary>Billing and cleanup</summary>
+ <p>Live model and agent requests consume tokens. Input and output can have different rates; use the rates for the model actually selected. Speech may incur usage charges. Search pricing depends on your tier. The saved reports are read, not rerun. Replay makes no calls to these services.</p>
+ <p>The Managed Compute illustration is GPU count &times; hours &times; the applicable hourly rate. No dedicated GPU, training job, license or recurring evaluation was started. A real pilot needs appropriate data and regional approvals.</p>
+ <p>Stop the presenter after the demo. Manage any resources you provisioned separately in your Azure subscription.</p>
+</details>
+<details><summary>Ignite announcements and availability</summary>
+ <p><a href="https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/" target="_blank" rel="noopener">Foundry announcements</a> &middot; Decision 1.1, Managed Compute, voice agents, external agent registration and hosted-agent outbound controls were generally available. <a href="https://learn.microsoft.com/azure/foundry/openai/concepts/model-router" target="_blank" rel="noopener">Auto routing</a> and MAI Thinking 1 were in preview.</p>
+ <p><a href="https://azure.microsoft.com/en-us/blog/continuous-improvement-comes-to-microsoft-foundry/" target="_blank" rel="noopener">Continuous improvement</a> &middot; Insights, multi-turn evaluation and Agent Optimizer were generally available. Trace annotations and the Insights-to-optimizer connection were in preview. The demo uses two hand-edited prompt versions, not an optimizer job.</p>
+ <p><a href="https://learn.microsoft.com/azure/search/agentic-retrieval-how-to-retrieve" target="_blank" rel="noopener">Foundry IQ</a> &middot; SharePoint indexing was generally available; knowledge graphs and Microsoft Retriever 1 were in preview. <a href="https://learn.microsoft.com/azure/ai-services/speech-service/mai-transcribe" target="_blank" rel="noopener">MAI-Transcribe-2</a> is the model used here. <a href="https://microsoft.ai/news/introducing-mai-realtime-1/" target="_blank" rel="noopener">MAI-Realtime-1</a> had limited access. <a href="https://microsoft.ai/news/introducing-mai-licensed-weights/" target="_blank" rel="noopener">MAI Licensed Weights</a> was announced as coming soon for eligible engagements.</p>
+</details>
+<h2 id="script">Speaker notes</h2>
+<p>Read the plain text aloud. Follow the <b class="blue">[ACTION]</b> cues silently. Use the PowerPoint labels for replay, including browser replay. Use the browser labels for live results. The numbers describe the recordings; if a live result differs, read the result on screen.</p>
+<p class="script-links">Jump to slide: <a href="#note-1">1</a><a href="#note-2">2</a><a href="#note-3">3</a><a href="#note-4">4</a><a href="#note-5">5</a><a href="#note-6">6</a><a href="#note-7">7</a><a href="#note-8">8</a><a href="#note-9">9</a><a href="#note-10">10</a><a href="#note-11">11</a><a href="#note-12">12</a><a href="#note-13">13</a></p>
+<article id="note-1" class="panel script"><h3>01 / Who should read this?</h3>
+<p class="cue">[ACTION] Open Start Demo.cmd and share the browser with sound. Live results require Azure setup.</p>
+<p>A member asks, “Did the paperwork from my last visit go through?”</p>
+<p>Would you send that to Claims or ask what kind of paperwork they mean?</p>
+<p class="cue">[ACTION] Pause for a show of hands.</p>
+<p>These messages are fictional. We’re choosing who should help, not deciding a claim.</p>
+</article>
+<article id="note-2" class="panel script"><h3>02 / Which Microsoft AI model fits the task?</h3>
+<p>Let’s look at two different jobs in the same inbox.</p>
+<p class="cue">[ACTION] Select Decision 1.1.</p>
+<p>For a lost ID card, Decision picks the ID cards team.</p>
+<p class="cue">[ACTION] Select MAI Thinking 1.</p>
+<p>When the message is unclear, MAI Thinking drafts a question for staff to review.</p>
+</article>
+<article id="note-3" class="panel script"><h3>03 / When should a person review the message?</h3>
+<p>Now let me choose Paperwork.</p>
+<p class="cue">[ACTION] Select Paperwork.</p>
+<p>Let’s see which team the model suggests.</p>
+<p class="cue">[ACTION] PowerPoint: Replay scores | Browser: Run live</p>
+<p>With an 80% minimum, a score of 91% sends this message to Claims.</p>
+<p class="cue">[ACTION] Click “Set to 95%”.</p>
+<p>Now a person needs to ask what the member meant. I changed the rule, not the score.</p>
+</article>
+<article id="note-4" class="panel script"><h3>04 / What changes with Managed Compute?</h3>
+<p>We pay for Decision by the token. For this open model, we pay for dedicated GPUs by the hour.</p>
+<p class="cue">[ACTION] Browser only: Check live quota. PowerPoint shows saved limits.</p>
+<p class="cue">[ACTION] Select Longer documents, then More requests at once.</p>
+<p>With Managed Compute, four GPUs running for eight hours use 32 GPU-hours, even when idle.</p>
+<p class="cue">[ACTION] Select US Data Zone.</p>
+<p>That limit is separate from the global one. We haven’t reserved any GPUs.</p>
+</article>
+<article id="note-5" class="panel script"><h3>05 / What should staff ask next?</h3>
+<p>Let’s go back to the paperwork question.</p>
+<p class="cue">[ACTION] PowerPoint: Replay both models | Browser: Run both models</p>
+<p>Decision scores the teams. MAI Thinking suggests a question like, “Do you mean a claim or another form?”</p>
+<p class="cue">[ACTION] Select 80%.</p>
+<p>The lower minimum changes where the message goes. It still doesn’t tell us what the member meant.</p>
+</article>
+<article id="note-6" class="panel script"><h3>06 / Which model should answer each request?</h3>
+<p>We just chose a team. Now let’s have Foundry choose a model.</p>
+<p class="cue">[ACTION] PowerPoint: Replay routing | Browser: Route both prompts</p>
+<p>On the left, we need a title. On the right, we need delivery instructions.</p>
+<p class="cue">[ACTION] Point to the two model names.</p>
+<p>Auto can pick the same model for both. Does the reply say when the seven business days start?</p>
+</article>
+<article id="note-7" class="panel script"><h3>07 / What did the caller ask for?</h3>
+<p>Let’s listen to a simulated call about a lost ID card.</p>
+<p class="cue">[ACTION] Check Include sound. Select Play call and wait for it to finish.</p>
+<p>Now I’ll use MAI Transcribe 2 to turn that recording into text.</p>
+<p class="cue">[ACTION] PowerPoint: Replay transcript | Browser: Transcribe</p>
+<p>The caller moved, needs a digital card today, and wants to know when the replacement will arrive.</p>
+</article>
+<article id="note-8" class="panel script"><h3>08 / Which policy supports the reply?</h3>
+<p>What can we tell the caller? Let’s check two sample policies with Foundry IQ.</p>
+<p class="cue">[ACTION] PowerPoint: Replay search | Browser: Find policies</p>
+<p class="cue">[ACTION] Select A: After a move.</p>
+<p>Confirm the new mailing address before requesting a replacement.</p>
+<p class="cue">[ACTION] Select B: Digital card and delivery.</p>
+<p>The digital card is available today. The seven business days start when the replacement is mailed, not when it’s requested.</p>
+</article>
+<article id="note-9" class="panel script"><h3>09 / How do the policies change the reply?</h3>
+<p>Let’s see how those policies change the draft in Foundry Agent Service.</p>
+<p class="cue">[ACTION] Select With policies. Wait for the draft.</p>
+<p>See the A and B labels? They show staff where to check each instruction.</p>
+<p class="cue">[ACTION] Select Without policies. Wait for the new draft.</p>
+<p>Without those sources, the agent should ask staff to verify the timing rather than guess a delivery date.</p>
+</article>
+<article id="note-10" class="panel script"><h3>10 / Did new instructions fix the missing citations?</h3>
+<p>I kept the model, question and policies the same. I changed only the instructions.</p>
+<p class="cue">[ACTION] PowerPoint: Replay comparison | Browser: Run both versions</p>
+<p>In version one, I asked for a short answer. In version two, I asked for a source for each step.</p>
+<p class="cue">[ACTION] Point to the source counts above the two drafts.</p>
+<p>A citation makes the advice easier to check. It doesn’t prove the advice is right.</p>
+</article>
+<article id="note-11" class="panel script"><h3>11 / How do we catch the next mistake?</h3>
+<p>How do we catch a missing citation next time?</p>
+<p class="cue">[ACTION] PowerPoint: Replay saved scores | Browser: Load saved scores</p>
+<p>These are saved Foundry results. The first draft cited neither policy. The second cited both. One simulated call also passed the task completion check.</p>
+<p class="cue">[ACTION] Select 01: Find a recurring problem.</p>
+<p>Insights helps us spot repeated mistakes.</p>
+<p class="cue">[ACTION] Select 03: Compare changes before release.</p>
+<p>Agent Optimizer can suggest changes. We decide what to release.</p>
+</article>
+<article id="note-12" class="panel script"><h3>12 / When is it worth training a model?</h3>
+<p class="cue">[ACTION] Select Agent instructions.</p>
+<p>For a missing citation, I’d try clearer instructions first.</p>
+<p class="cue">[ACTION] Select Fine-tuning.</p>
+<p>If the same mistake keeps happening, I’d test fine-tuning with labeled examples.</p>
+<p class="cue">[ACTION] PowerPoint: Replay file check | Browser: Inspect training file</p>
+<p>Foundry processed 12 fictional messages, four per category. We haven’t trained a model.</p>
+<p class="cue">[ACTION] Select MAI Licensed Weights.</p>
+<p>Microsoft plans to let eligible teams customize selected MAI models under license.</p>
+</article>
+<article id="note-13" class="panel script"><h3>13 / What would a stricter routing rule change?</h3>
+<p>Remember the paperwork question? Let’s see what a stricter rule changes.</p>
+<p class="cue">[ACTION] PowerPoint: Replay four cases | Browser: Run four cases</p>
+<p>At 80%, the paperwork goes to Claims.</p>
+<p class="cue">[ACTION] Select 95% and point to the Paperwork row.</p>
+<p>Now a person checks it first. In these four examples, one extra staff review prevented one wrong transfer.</p>
+<p>Which requests would you always want a person to review?</p>
+</article>
+<footer>Presenter only &nbsp;/&nbsp; Fictional member services scenario &nbsp;/&nbsp; <a href="#fast">Back to five minutes</a></footer>
+</main></body></html>

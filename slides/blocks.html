@@ -1,0 +1,248 @@
+<!-- 5 clarify -->
+<header>
+<div>Microsoft AI models</div>
+<h2>What should staff<br><span class="gradient">ask next?</span></h2>
+<p>Decision 1.1 suggests a team. MAI Thinking 1 drafts a question that staff can review before sending.</p>
+</header>
+<div class="split reveal">
+  <div class="panel stack">
+    <div class="panel-title"><h3>{{models}}Microsoft-Decision-1.1</h3><span class="tag ga">Generally available</span></div>
+    <div class="box"><small>Member message</small><strong class="quote">&ldquo;Did the paperwork from my last visit go through?&rdquo;</strong></div>
+    <div class="meters" id="scores"></div>
+    <div class="row">
+      <strong>Minimum score to route</strong>
+      <div class="segmented" aria-label="Minimum score to route"><button data-cut="80">80%</button><button data-cut="95">95%</button></div>
+    </div>
+    <div class="outcome" id="routeOutcome" aria-live="polite"></div>
+  </div>
+  <div class="panel stack accent" style="--mx:var(--cyan)">
+    <div class="panel-title"><h3>{{foundry}}MAI Thinking 1</h3><span class="tag preview">Foundry preview</span></div>
+    <div class="box center fill">
+      <small>Draft for staff review</small>
+      <div class="reply large" id="question" aria-live="polite"></div>
+    </div>
+    <div class="evolution-flow"><span>Message</span><b>&rarr;</b><span class="new">Team score</span><b>&rarr;</b><span>Routing rule</span><b>&rarr;</b><span class="new" id="destination">Next step</span></div>
+    <div class="callout">The word &ldquo;paperwork&rdquo; could mean a claim or another form. A short question helps staff tell them apart.</div>
+    <div class="actions"><button class="btn primary" data-run="clarify" data-replay="Replay both models">Run both models</button>{{status}}</div>
+  </div>
+</div>
+<!-- 6 router -->
+<header>
+<div>New models and routing in Foundry</div>
+<h2>Which model should<br><span class="gradient">answer each request?</span></h2>
+<p>With Auto in preview, Foundry picks a model for each request. You don&rsquo;t need a separate router deployment.</p>
+</header>
+<div class="compare reveal">
+  <div class="panel stack accent" style="--mx:var(--cyan)">
+    <div class="panel-title"><h3>Give the request a title</h3><span class="tag history">Short task</span></div>
+    <div class="box"><small>Request 01</small><strong class="quote">Summarize a lost ID card request in four words or fewer.</strong></div>
+    <div class="route-line"><span class="tag preview">Auto</span><b>&rarr;</b><strong id="model0"></strong></div>
+    <div class="reply fill" id="answer0"></div>
+    <div class="measure" id="metrics0"></div>
+  </div>
+  <div class="panel stack accent" style="--mx:var(--violet)">
+    <div class="panel-title"><h3>Explain the next steps</h3><span class="tag preview">Multiple rules</span></div>
+    <div class="box"><small>Request 02</small><strong class="quote">Explain the address check, digital access and delivery in 30 words or fewer.</strong></div>
+    <div class="route-line"><span class="tag preview">Auto</span><b>&rarr;</b><strong id="model1"></strong></div>
+    <div class="reply fill" id="answer1"></div>
+    <div class="measure" id="metrics1"></div>
+  </div>
+  <div class="panel toolbar">
+    <div class="actions"><button class="btn primary" data-run="router" data-replay="Replay routing">Route both prompts</button>{{status}}</div>
+    <div class="callout" id="routerNote" aria-live="polite"></div>
+  </div>
+</div>
+<!-- 7 audio -->
+<header>
+<div>MAI voice models</div>
+<h2>What did the<br><span class="gradient">caller ask for?</span></h2>
+<p>MAI-Transcribe-2 turns the recording into text. Listen for the move, the need for a card today and the delivery question.</p>
+</header>
+<div class="split reveal">
+  <div class="panel stack">
+    <div class="panel-title"><h3>Member call</h3><span class="tag history">Synthetic audio</span></div>
+    <div class="box player fill">
+      <div class="row"><small>Lost ID card</small><span class="time" id="clock">0:00 / 0:06</span></div>
+      <div class="wave" aria-hidden="true">{{wave}}</div>
+      <audio preload="metadata" src="data:audio/mpeg;base64,{{clip}}"></audio>
+      <div class="row"><button id="play" class="btn" aria-label="Play call">&#9654;&nbsp; Play call</button><span class="muted">6.4 seconds</span></div>
+    </div>
+    <div class="evolution-flow"><span>Recording</span><b>&rarr;</b><span class="new">Azure Speech</span><b>&rarr;</b><span>Transcript</span></div>
+    <div class="actions"><button class="btn primary" data-run="audio" data-replay="Replay transcript">Transcribe</button>{{status}}</div>
+  </div>
+  <div class="panel stack accent" style="--mx:var(--cyan)">
+    <div class="panel-title"><h3>{{models}}MAI-Transcribe-2</h3><span class="tag history">Speech to text</span></div>
+    <div class="box center fill">
+      <small>Transcript</small>
+      <div class="reply large" id="transcript" aria-live="polite"></div>
+      <div class="tags" id="heard"></div>
+    </div>
+    <div class="callout purple">
+      <div class="panel-title"><h3>MAI-Realtime-1</h3><span class="tag preview">Limited access</span></div>
+      A separate model can listen and speak in a live conversation. This example only transcribes a recording.
+    </div>
+  </div>
+</div>
+<!-- 8 knowledge -->
+<header>
+<div>Foundry IQ</div>
+<h2>Which policy<br><span class="gradient">supports the reply?</span></h2>
+<p>Foundry IQ searches two fictional policies. Check the source of each instruction before drafting a reply.</p>
+</header>
+<div class="split reveal">
+  <div class="dev-path">
+    <div class="panel stack compact">
+      <div class="panel-title"><h3>Member question</h3><span class="tag history">From the call</span></div>
+      <strong class="quote">&ldquo;{{call}}&rdquo;</strong>
+    </div>
+    <button class="dev-choice" data-source="A"><span class="dev-no">A</span><span><h3>After a move</h3><p>What must happen before a replacement request?</p></span></button>
+    <button class="dev-choice" data-source="B"><span class="dev-no">B</span><span><h3>Digital card and delivery</h3><p>What can the member use today? When does the wait start?</p></span></button>
+    <div class="panel stack compact fill">
+      <div class="evolution-flow"><span>Question</span><b>&rarr;</b><span class="new">Foundry IQ</span><b>&rarr;</b><span>Policy excerpts</span></div>
+      <div class="actions"><button class="btn primary" data-run="knowledge" data-replay="Replay search">Find policies</button>{{status}}</div>
+    </div>
+  </div>
+  <div class="panel stack">
+    <div class="panel-title"><h3>{{iq}}Foundry IQ</h3><span class="tag history" id="retrieved">Knowledge base</span></div>
+    <div class="box center fill" id="docA"><small>[A] Address</small><div class="reply" id="excerptA"></div></div>
+    <div class="box center fill" id="docB"><small>[B] Delivery</small><div class="reply" id="excerptB"></div></div>
+    <div class="callout">SharePoint indexing is generally available. Knowledge graphs and Microsoft Retriever 1 are in preview.</div>
+  </div>
+</div>
+<!-- 9 agent -->
+<header>
+<div>Foundry Agent Service</div>
+<h2>How do the policies<br><span class="gradient">change the reply?</span></h2>
+<p>Run the same agent with and without the policy excerpts. If a detail is missing, the agent should ask staff to verify it.</p>
+</header>
+<div class="split reveal">
+  <div class="panel stack">
+    <div class="panel-title"><h3>From call to draft</h3><span class="tag">No member records</span></div>
+    <div class="steps fill">
+      <div class="data-product" id="voiceStep">{{models}}<div><h3>MAI-Transcribe-2</h3><p id="asked">{{call}}</p></div></div>
+      <b>&darr;</b>
+      <div class="data-product" id="iqStep">{{iq}}<div><h3>Foundry IQ</h3><p id="handOff">Find the two fictional policies.</p></div></div>
+      <b>&darr;</b>
+      <div class="data-product" id="agentStep">{{foundry}}<div><h3>Foundry Agent Service</h3><p>Staff review the draft. No reply is sent or card ordered.</p></div></div>
+    </div>
+    <div class="actions">
+      <button class="btn" data-run="agent" data-replay="With policies">With policies</button>
+      <button class="btn" data-run="no-policy" data-replay="Without policies">Without policies</button>
+    </div>
+  </div>
+  <div class="panel stack accent" style="--mx:var(--lime)">
+    <div class="panel-title"><h3>Agent reply</h3>{{status}}</div>
+    <div class="tags"><span class="tag history" id="agentName">Version 2</span><span class="tag" id="sourcesUsed">Awaiting input</span></div>
+    <div class="box center fill">
+      <small id="replyLabel">Staff draft</small>
+      <div class="reply" id="draft" aria-live="polite"></div>
+    </div>
+    <div class="callout" id="staffNote"></div>
+  </div>
+</div>
+<!-- 10 improve -->
+<header>
+<div>Continuous improvement in Foundry</div>
+<h2>Did new instructions<br><span class="gradient">fix the missing citations?</span></h2>
+<p>Run a fresh comparison with the same model, question and policies. Only the instructions change.</p>
+</header>
+<div class="compare reveal">
+  <div class="panel stack accent" style="--mx:var(--coral)">
+    <div class="panel-title"><h3>Version 1 &nbsp;/&nbsp; Brief reply</h3><span class="tag" id="count1"></span></div>
+    <div class="callout">Use one sentence of no more than 18 words.</div>
+    <div class="box center fill"><small>Original draft</small><div class="reply" id="version1"></div></div>
+    <div class="tags findings" id="checks1"></div>
+  </div>
+  <div class="panel stack accent" style="--mx:var(--lime)">
+    <div class="panel-title"><h3>Version 2 &nbsp;/&nbsp; Cited reply</h3><span class="tag" id="count2"></span></div>
+    <div class="callout">Separate the steps and cite the policy for each one.</div>
+    <div class="box center fill"><small>Revised draft</small><div class="reply" id="version2"></div></div>
+    <div class="tags findings" id="checks2"></div>
+  </div>
+  <div class="panel toolbar">
+    <div class="actions"><button class="btn primary" data-run="improve" data-replay="Replay comparison">Run both versions</button>{{status}}</div>
+    <div class="callout">These local checks look for words and source labels. Staff still need to verify the advice against each policy.</div>
+  </div>
+</div>
+<!-- 11 evidence -->
+<header>
+<div>Foundry Insights and evaluations</div>
+<h2>How do we catch<br><span class="gradient">the next mistake?</span></h2>
+<p>Keep a missed citation as a test case. Check future replies against it before approving a change.</p>
+</header>
+<div class="split reveal">
+  <div class="dev-path">
+    <button class="dev-choice" data-step="0"><span class="dev-no">01</span><span><h3>Find a recurring problem</h3><p>Use Insights to find similar mistakes across conversations.</p></span></button>
+    <button class="dev-choice" data-step="1"><span class="dev-no">02</span><span><h3>Test the reply and the call</h3><p>Look for both sources. Listen for unanswered requests.</p></span></button>
+    <button class="dev-choice" data-step="2"><span class="dev-no">03</span><span><h3>Compare changes before release</h3><p>Agent Optimizer can propose alternatives for review.</p></span></button>
+    <div class="panel stack compact fill" aria-live="polite">
+      <div class="panel-title"><h3 id="stage"></h3><span id="availability" class="tag ga"></span></div>
+      <div class="evolution-flow"><span>Find a pattern</span><b>&rarr;</b><span class="new">Test a fix</span><b>&rarr;</b><span>Review the change</span></div>
+      <div class="explain" id="stageNote"></div>
+    </div>
+  </div>
+  <div class="panel stack">
+    <div class="panel-title"><h3>{{insights}}Saved Foundry evaluations</h3>{{status}}</div>
+    <div class="box center fill">
+      <small>Two saved drafts &nbsp;/&nbsp; Source labels present</small>
+      <div class="results" id="report1"></div><div class="results" id="report2"></div>
+    </div>
+    <div class="box center fill">
+      <small>One synthetic call &nbsp;/&nbsp; Task completion</small>
+      <div class="row"><strong id="callResult"></strong><span id="judge" class="tag history"></span></div>
+      <div class="muted">Did the spoken reply cover the address, digital card and delivery timing?</div>
+    </div>
+    <div class="actions"><button class="btn primary" data-run="evidence" data-replay="Replay saved scores">Load saved scores</button><span class="muted">No new evaluation runs.</span></div>
+  </div>
+</div>
+<!-- 12 tuning -->
+<header>
+<div>Fine-tuning and MAI Licensed Weights</div>
+<h2>When is it worth<br><span class="gradient">training a model?</span></h2>
+<p>Start with clearer instructions. Consider fine-tuning when the same mistakes persist across many examples.</p>
+</header>
+<div class="split reveal">
+  <div class="dev-path">
+    <button class="dev-choice" data-step="0"><span class="dev-no">01</span><span><h3>Agent instructions</h3><p>Change the reply format or ask for citations.</p></span></button>
+    <button class="dev-choice" data-step="1"><span class="dev-no">02</span><span><h3>Fine-tuning</h3><p>Teach a supported model from labeled examples.</p></span></button>
+    <button class="dev-choice" data-step="2"><span class="dev-no">03</span><span><h3>MAI Licensed Weights</h3><p>Coming soon for eligible teams on Azure.</p></span></button>
+    <div class="panel stack compact fill" aria-live="polite">
+      <div class="panel-title"><h3 id="stage"></h3><span id="availability" class="tag"></span></div>
+      <div class="evolution-flow"><span>Label examples</span><b>&rarr;</b><span class="new">Check the file</span><b>&rarr;</b><span>Decide on training</span></div>
+      <div class="explain" id="stageNote"></div>
+    </div>
+  </div>
+  <div class="panel stack">
+    <div class="panel-title"><h3>{{foundry}}Training file in Foundry</h3>{{status}}</div>
+    <div class="box center">
+      <small id="filename">Supervised fine-tuning</small>
+      <div class="row"><strong class="stat" id="totalExamples"></strong><span class="tag" id="processed"></span></div>
+    </div>
+    <div class="meters fill" id="counts"></div>
+    <div class="callout purple">This file shows the format. Use more examples and reserve separate cases to measure whether training helps.</div>
+    <div class="actions"><button class="btn primary" data-run="tuning" data-replay="Replay file check">Inspect training file</button><span class="muted">No training job started.</span></div>
+  </div>
+</div>
+<!-- 13 pilot -->
+<header>
+<div>Member services pilot</div>
+<h2>What would a stricter<br><span class="gradient">routing rule change?</span></h2>
+<p>Score four fictional messages once. Change the routing rule and compare wrong transfers with staff workload.</p>
+</header>
+<div class="split reveal">
+  <div class="panel stack">
+    <div class="panel-title"><h3>Minimum score to route</h3><div class="segmented" aria-label="Minimum score to route"><button data-cut="80">80%</button><button data-cut="95">95%</button></div></div>
+    <table class="cases fill"><thead><tr><th>Message</th><th>Expected</th><th>Model choice</th><th id="at">At 80%</th></tr></thead><tbody id="cases"></tbody></table>
+    <div class="callout">The paperwork message could refer to more than one form. For this exercise, staff should clarify it first.</div>
+    <div class="actions"><button class="btn primary" data-run="pilot" data-replay="Replay four cases">Run four cases</button>{{status}}</div>
+  </div>
+  <div class="panel stack">
+    <div class="panel-title"><h3>Two rules, same scores</h3><span class="tag preview">Four cases only</span></div>
+    <div class="twins fill">
+      <div class="box center" id="rule80"><small>At 80%</small><div id="summary80"></div></div>
+      <div class="box center" id="rule95"><small>At 95%</small><div id="summary95"></div></div>
+    </div>
+    <div class="outcome" id="trade" aria-live="polite"></div>
+    <div class="callout purple">For an ID card pilot, have staff label a larger sample first. How many extra reviews can the team handle?</div>
+  </div>
+</div>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should a person review the message?</title>
+<style>
+:root{--bg:#080d1e;--panel:#111a32;--panel-2:#16203b;--line:#2c3853;--text:#f6f8ff;--muted:#b1bfd8;--cyan:#65ddff;--blue:#78a9ff;--violet:#bc9cff;--pink:#ff8cc8;--lime:#b1ef75;--coral:#ffb08e;--radius:22px;--shadow:0 24px 70px #0005;font-family:"Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:auto}
+body{margin:0;color:var(--text);min-height:810px}
+button,input{font:inherit}
+button,input{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.42}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:5px}
+h1,h2,h3,p{margin-top:0}
+h1,h2{letter-spacing:-.045em;line-height:1.06}
+h1{font-size:clamp(54px,89.28px,88px);margin-bottom:25px}
+h2{font-size:clamp(34px,48.96px,48px);margin-bottom:12px;max-width:1150px}
+h1[tabindex]:focus-visible,h2[tabindex]:focus-visible{outline:none}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.025em}
+p{line-height:1.6}
+small{line-height:1.5}
+.gradient{background:linear-gradient(105deg,#65ddff 5%,#b6a0ff 55%,#ff8cc8);color:var(--cyan);background-clip:text;-webkit-text-fill-color:transparent}
+.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";display:block;width:26px;height:2px;background:currentColor}
+.lead{color:var(--muted);font-size:clamp(16px,18.72px,18px);max-width:960px;line-height:1.5;margin-bottom:22px}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.product-icon{width:40px;height:40px;object-fit:contain;flex-shrink:0;background:#edf1ff;border-radius:10px;padding:6px}
+.btn{border:1px solid var(--line);color:var(--text);background:var(--panel);padding:11px 16px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:600;transition:border-color .2s,background .2s;text-decoration:none;min-height:42px}
+.btn:hover:not(:disabled){border-color:var(--cyan);background:#1d2944}
+.btn.primary{background:linear-gradient(110deg,#85e6ff,#aaa6ff);border-color:transparent;color:#0b1630;box-shadow:0 6px 32px #65ddff24}
+.btn.primary:hover{background:linear-gradient(110deg,#b9f1ff,#c9c6ff)}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;line-height:1.35;padding:5px 8px;border-radius:7px;border:1px solid var(--line);font-weight:700;letter-spacing:.02em;white-space:nowrap;background:#19233a;color:var(--muted)}
+.tag.ga{color:var(--lime);background:#1b3226;border-color:#355b3e}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.scene{padding:27px clamp(20px,57.6px,64px) 24px;max-width:1470px;margin:auto;min-height:calc(810px - 146px);position:relative}
+.scene::before{content:"";pointer-events:none;position:absolute;top:0;right:0;width:70%;height:420px;z-index:-1;background:radial-gradient(ellipse at 80% 25%,#392c6b4a,transparent 65%)}
+.scene.entering .scene-head,.scene.entering .reveal{animation:arrive .65s both}
+.scene.entering .reveal:nth-child(2){animation-delay:.08s}
+.scene.entering .reveal:nth-child(3){animation-delay:.15s}
+.scene-head{margin-bottom:19px}
+.scene-head .lead{margin-bottom:12px}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.panel{background:linear-gradient(145deg,#17213b,#0e172d);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
+.panel p:last-child{margin-bottom:0}
+.segmented{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#090f22;border:1px solid var(--line);margin-bottom:15px;max-width:100%;flex-wrap:wrap}
+.segmented button{background:transparent;border:0;color:var(--muted);border-radius:8px;padding:9px 13px;min-height:38px;font-size:13px;font-weight:600}
+.segmented button[aria-pressed="true"]{background:#263754;color:#fff}
+#decisions .dx-layout{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px}
+#decisions .dx-panel .segmented{margin-bottom:12px}
+#decisions .dx-panel .segmented button{font-size:12px;padding:8px 11px}
+#decisions code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;color:var(--lime)}
+#decisions .dx-flow{display:grid;grid-template-columns:minmax(0,1.55fr) auto minmax(0,1fr) auto minmax(0,1.15fr);gap:7px;align-items:stretch;margin-bottom:14px}
+#decisions .dx-flow>b{align-self:center;color:var(--cyan);font-weight:400}
+#decisions .dx-stage{border:1px solid #3f5274;border-radius:12px;background:#101b31;padding:9px 10px;display:flex;flex-direction:column;gap:5px;min-width:0}
+#decisions .dx-stage small{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+#decisions .dx-stage strong{font-size:12px;line-height:1.35}
+#decisions .dx-model{align-items:center;justify-content:center;text-align:center;border-color:#5b7a4a;background:#172a20}
+#decisions .dx-model small{text-transform:none;letter-spacing:0;font-size:10px}
+#decisions .dx-model .product-icon{width:30px;height:30px;padding:4px;border-radius:7px}
+#decisions .dx-options{display:flex;flex-wrap:wrap;gap:4px}
+#decisions .dx-options span{font-size:9.5px;padding:2px 6px;border-radius:6px;background:#1d2b45;color:var(--muted);border:1px solid #33456a}
+#decisions .dx-flow.ran .dx-stage{animation:dx-light .7s both}
+#decisions .dx-flow.ran .dx-stage:nth-of-type(2){animation-delay:.25s}
+#decisions .dx-flow.ran .dx-stage:nth-of-type(3){animation-delay:.5s}
+#decisions .dx-typed{color:var(--lime);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px!important}
+#decisions .dx-row{display:grid;grid-template-columns:1fr auto;gap:5px 9px;margin:0 0 11px;font-size:12px}
+#decisions .dx-row strong{font-variant-numeric:tabular-nums}
+#decisions .dx-row.top span{color:var(--lime);font-weight:700}
+#decisions .dx-track{grid-column:1 / -1;position:relative;height:10px;border-radius:10px;background:#233150}
+#decisions .dx-fill{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#6497ff,#94e7ff);transition:width .6s .55s}
+#decisions .dx-row:nth-child(2) .dx-fill{background:var(--violet)}
+#decisions .dx-row:nth-child(3) .dx-fill{background:var(--pink)}
+#decisions .dx-marker{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--coral);box-shadow:0 0 8px var(--coral)}
+#decisions .dx-hist{position:relative;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:10px;height:118px;padding:16px 0 18px;margin-bottom:6px}
+#decisions .dx-hist>span{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+#decisions .dx-hist i{display:block;width:64%;height:0;border-radius:6px 6px 2px 2px;background:linear-gradient(0deg,#6497ff,#94e7ff);transition:height .6s .55s}
+#decisions .dx-hist em{position:absolute;bottom:-17px;font-style:normal;font-size:11px;color:var(--muted)}
+#decisions .dx-line{position:absolute;top:0;bottom:18px;width:2px;margin-left:-1px}
+#decisions .dx-line.score{background:var(--lime);box-shadow:0 0 8px var(--lime)}
+#decisions .dx-line.threshold{background:var(--coral)}
+#decisions .dx-line b{position:absolute;top:-3px;left:6px;font-size:10px;font-weight:700;white-space:nowrap}
+#decisions .dx-line.score b{color:var(--lime)}
+#decisions .dx-line.threshold b{color:var(--coral);top:12px}
+#decisions .threshold-row{margin-top:4px}
+#decisions input[type="range"]{margin:8px 0 4px;accent-color:var(--coral)}
+#decisions .dx-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#decisions .dx-actions .btn{min-height:38px;font-size:13px}
+#decisions .dx-outcome{padding:15px 16px;border-radius:14px;border:1px solid #50795c;background:#183326;margin-bottom:14px}
+#decisions .dx-outcome.pending{border-color:var(--line);background:#111b31}
+#decisions .dx-outcome.defer{border-color:#785778;background:#35243d}
+#decisions .dx-outcome small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+#decisions .dx-outcome strong{display:block;font-size:20px;line-height:1.3}
+#decisions .dx-outcome p{margin:7px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+#decisions .dx-outcome.stamped strong{animation:dx-stamp .45s 1.05s both}
+#decisions .dx-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+#decisions .dx-card{border-radius:12px;padding:11px 12px;border:1px solid #3a4a68;background:#101a2e}
+#decisions .dx-card small{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+#decisions .dx-card p{margin:0;font-size:12px;line-height:1.45}
+#decisions .dx-card.chat p{color:#9aa8c2;font-style:italic}
+#decisions .dx-card.typed{border-color:#5b7a4a;background:#142519}
+#decisions .dx-card.typed p{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--lime);font-size:11.5px}
+#decisions .dx-fit{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:12px;font-size:11px}
+#decisions .dx-fit span{padding:7px 9px;border:1px solid #44597d;border-radius:8px;background:#13223a}
+#decisions .dx-fit span.new{border-style:dashed;border-color:var(--lime);color:var(--lime);background:#1c2e21}
+#decisions .dx-fit b{color:var(--cyan);font-weight:400}
+@keyframes dx-light{0%{box-shadow:none}45%{border-color:var(--lime);box-shadow:0 0 24px #b1ef7550}100%{box-shadow:none}}
+@keyframes dx-stamp{from{opacity:0;transform:scale(1.1)}to{opacity:1;transform:none}}
+#decisions .dx-flow{margin-bottom:10px}
+#decisions .dx-row{margin-bottom:9px}
+#decisions .dx-hist{height:106px}
+#decisions .dx-outcome{padding:13px 15px}
+.threshold-row{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:13px}
+#threshold-value{font-size:24px;color:var(--cyan);font-weight:700}
+input[type="range"]{width:100%;accent-color:#85deff;margin:12px 0}
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.scene:not(.hero){padding-top:22px;padding-bottom:17px}
+.scene-head{margin-bottom:15px}
+.scene-head .eyebrow{font-size:11px;margin-bottom:10px}
+.scene-head h2{font-size:44px;margin-bottom:10px}
+.scene-head .lead{font-size:17px;line-height:1.45;max-width:1100px}
+.panel{padding:18px}
+.segmented{margin-bottom:12px}
+html,body{width:100%;height:100%;margin:0;min-height:0;overflow:hidden}
+.slide-frame{position:absolute;left:50%;top:50%;width:1440px;height:810px;transform:translate(-50%,-50%) scale(var(--fit,1));overflow:hidden}
+.slide-frame>.scene{min-height:0;height:100%}
+.slide-frame>.scene{display:flex;flex-direction:column}
+.slide-frame>.scene>:not(.scene-head){zoom:1.24}
+.slide-frame>.scene>.reveal{flex:1;min-height:0;align-items:stretch}
+#decisions .dx-side{display:flex;flex-direction:column}
+#decisions .dx-compare{flex:1}
+
+#decisions .dx-stage{min-height:105px;justify-content:center}
+#decisions .dx-stage strong{font-size:14px}
+#decisions .dx-typed{font-size:14px!important}
+#decisions .dx-row{font-size:13px;row-gap:8px;margin-bottom:11px}
+#decisions .dx-marker{top:-3px;bottom:-3px}
+#decisions .threshold-scale{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+#decisions .dx-card.selected{border-color:#5b7a4a;background:#142519}
+#decisions .dx-card.selected small{color:var(--lime)}
+#decisions .dx-outcome strong{font-size:22px}
+#decisions .dx-outcome p,#decisions .dx-card p{font:normal 14px/1.5 "Segoe UI",sans-serif;color:var(--muted)}
+#decisions .dx-card small,#decisions .dx-stage small{font-size:10px;font-weight:650}
+#decisions .dx-card{display:flex;justify-content:center;flex-direction:column;padding:14px}
+#decisions .dx-card strong{font-size:17px;margin:6px 0}
+#decisions .dx-fit{font-size:12px;gap:8px}
+#decisions .dx-panel{display:flex;flex-direction:column;justify-content:space-between}
+#decisions .dx-panel .segmented{align-self:flex-start}
+#decisions .dx-panel .segmented button{font-size:13px}
+
+.scene-head h2{padding-bottom:7px;margin-bottom:3px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></defs></svg>
+<div class="slide-frame">
+  <section class="scene entering" id="decisions" data-title="Member message routing" aria-labelledby="decisions-title">
+    <div class="scene-head">
+      <div class="eyebrow">02 / Member services demo</div>
+      <h2 id="decisions-title" tabindex="-1">When should a person<br><span class="gradient">review the message?</span></h2>
+      <p class="lead">Microsoft-Decision-1.1 scores three options. The application sets the minimum score for routing to a team.</p>
+    </div>
+    <div class="split dx-layout reveal">
+      <div class="panel dx-panel">
+        <div class="segmented controls" aria-label="Choose a fictional message">
+          <button data-case="paper" aria-pressed="true">Paperwork</button>
+          <button data-case="card" aria-pressed="false">Lost ID card</button>
+          <button data-case="letter" aria-pressed="false">Vague letter</button>
+        </div>
+        <div class="dx-flow" id="dx-flow">
+          <div class="dx-stage"><small>Member message</small><strong id="dx-input"></strong></div>
+          <b aria-hidden="true">&rarr;</b>
+          <div class="dx-stage dx-model">{{models}}<strong>Decision 1.1</strong><small>Scores each option</small></div>
+          <b aria-hidden="true">&rarr;</b>
+          <div class="dx-stage"><small>Top choice</small><strong class="dx-typed" id="dx-typed"></strong></div>
+        </div>
+        <div id="dx-bars"></div>
+        <label class="threshold-row" for="decision-threshold"><span>Minimum score to route</span><output id="threshold-value" for="decision-threshold">80%</output></label>
+        <div class="threshold-scale"><span>50%</span><input id="decision-threshold" class="controls" type="range" min="50" max="100" step="1" value="80"><span>100%</span></div>
+        <div class="dx-actions controls">
+          <button class="btn primary" id="dx-run"><span id="run-label">Replay scores</span><svg class="icon"><use href="#i-next"/></svg></button>
+          <button class="btn" id="dx-variant">Set to 95%</button>
+        </div>
+      </div>
+      <div class="panel dx-side">
+        <div class="dx-outcome pending" id="dx-outcome" aria-live="polite"><small>Suggested next step</small>
+          <strong id="dx-action"></strong><p id="dx-explain"></p>
+        </div>
+        <div class="dx-compare">
+          <div class="dx-card"><small>At 80%</small><strong id="low"></strong><p id="low-text"></p></div>
+          <div class="dx-card"><small>At 95%</small><strong id="high"></strong><p id="high-text"></p></div>
+        </div>
+        <div class="dx-fit" aria-label="Routing workflow"><span>Message</span><b>&rarr;</b><span class="new">Scores</span><b>&rarr;</b><span>Rule</span><b>&rarr;</b><span>Team or review</span></div>
+        <div class="tags"><span class="tag ga" id="source"></span><span class="tag">No claim action</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+"use strict";
+
+function setPressed(selector, attribute, value) {
+        all(selector).forEach((button) => button.setAttribute("aria-pressed", String(button.dataset[attribute] === String(value))));
+      }
+function element(tag, text, className) {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (className) node.className = className;
+        return node;
+      }
+
+const byId = (id) => document.getElementById(id);
+const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const examples = {
+  paper: {message:"Did the paperwork from my last visit go through?", choice:"claim", probabilities:{card:0.001619995482146928,claim:0.9100113455832649,review:0.08836865893458809}},
+  card: {message:"I lost my member ID card. Can you mail me a new one?", choice:"card", probabilities:{card:0.9988026940247318,claim:0.00043667944511712343,review:0.0007606265301511018}},
+  letter: {message:"I got a letter and I am not sure what to do next.", choice:"review", probabilities:{card:0.00014841864755653174,claim:0.0004960786309080479,review:0.9993555027215355}}
+};
+const options = {card:"ID cards",claim:"Claims",review:"Staff review"};
+const live = typeof window.runFoundry === "function";
+const threshold = byId("decision-threshold");
+const run = byId("dx-run");
+let active = "paper", result = null, busy = false;
+const pct = n => (100*n).toFixed(2)+"%";
+const label = key => key === "review" ? "Ask for details" : "Route to "+options[key];
+function draw(animate = false) {
+  const limit = Number(threshold.value);
+  const choice = result?.choice;
+  const score = result?.probabilities[choice];
+  const route = cutoff => choice !== "review" && score >= cutoff/100 ? choice : "review";
+  byId("threshold-value").textContent = limit+"%";
+  byId("dx-variant").textContent = limit === 95 ? "Set to 80%" : "Set to 95%";
+  byId("dx-input").textContent = "\u201c"+examples[active].message+"\u201d";
+  byId("dx-typed").textContent = result ? options[choice]+" \u00b7 "+pct(score) : "\u2014";
+  byId("dx-bars").replaceChildren(...Object.entries(options).map(([key,name]) => {
+    const row = element("div",undefined,key === choice ? "dx-row top" : "dx-row");
+    const track = element("div",undefined,"dx-track");
+    const bar = element("div",undefined,"dx-fill");
+    const marker = element("i",undefined,"dx-marker");
+    marker.style.left = limit+"%";
+    track.append(bar,marker);
+    if (result) bar.dataset.value = result.probabilities[key]*100;
+    row.append(element("span",name),element("strong",result ? pct(result.probabilities[key]) : "\u2014"),track);
+    return row;
+  }));
+  if (animate) {
+    const flow = byId("dx-flow");
+    flow.classList.remove("ran");
+    void flow.offsetWidth;
+    flow.classList.add("ran");
+  }
+  all(".dx-fill[data-value]").forEach(bar => bar.style.width = bar.dataset.value+"%");
+  byId("dx-outcome").className = "dx-outcome"+(!result ? " pending" : route(limit)==="review" ? " defer" : "")+(animate ? " stamped" : "");
+  byId("dx-action").textContent = result ? label(route(limit)) : busy ? "Scoring the message..." : "Ready to score";
+  byId("dx-explain").textContent = !result ? "Only the selected fictional message goes to Foundry." :
+    choice === "review" ? "The model chose staff review. A clear match to that option still goes to a person." :
+    `${options[choice]} scored ${pct(score)}. ${route(limit)==="review" ? "That falls below" : "That meets"} the ${limit}% routing rule.`;
+  for (const [id,cutoff] of [["low",80],["high",95]]) {
+    const target = result ? route(cutoff) : null;
+    byId(id).parentElement.classList.toggle("selected",limit===cutoff);
+    byId(id).textContent = result ? label(target) : "Awaiting scores";
+    byId(id+"-text").textContent = !result ? "Compare the same result under both rules." :
+      target === "card" ? "The team handles replacement requests." :
+      target === "claim" ? "The team can check the claims system." :
+      active === "letter" ? "\u201cWhat was the letter about?\u201d" :
+      active === "paper" ? "\u201cWas it a claim or a form you sent?\u201d" : "\u201cWhich card do you need?\u201d";
+  }
+  byId("source").textContent = !live ? "Recorded response \u00b7 Dec 14, 2026" : result ? "Live Foundry result" : "Live Foundry mode";
+}
+function select(key) {
+  active = key;
+  result = live ? null : examples[key];
+  setPressed("[data-case]","case",key);
+  byId("dx-flow").classList.remove("ran");
+  draw(!live);
+}
+all("[data-case]").forEach(b=>b.addEventListener("click",()=>select(b.dataset.case)));
+byId("run-label").textContent = live ? "Run live" : "Replay scores";
+run.addEventListener("click",async()=>{
+  if (!live) {draw(true); return;}
+  busy = true;
+  result = null;
+  all("button,input").forEach(b=>b.disabled=true);
+  draw();
+  try {
+    result = await window.runFoundry("route/"+active);
+    draw(true);
+  } catch (err) {
+    byId("dx-action").textContent = "No live result";
+    byId("dx-explain").textContent = err.message;
+    byId("source").textContent = "Live call failed";
+  } finally {
+    busy = false;
+    all("button,input").forEach(b=>b.disabled=false);
+  }
+});
+threshold.addEventListener("input",()=>draw());
+byId("dx-variant").addEventListener("click",()=>{threshold.value = threshold.value==="95" ? "80" : "95"; draw();});
+select(active);
+const fit = () => document.documentElement.style.setProperty("--fit", String(Math.min(innerWidth / 1440, innerHeight / 810)));
+addEventListener("resize", fit);
+fit();
+})();
+</script>
+</body>
+</html>

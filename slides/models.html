@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Microsoft AI model fits the task?</title>
+<style>
+:root{--bg:#080d1e;--panel:#111a32;--panel-2:#16203b;--line:#2c3853;--text:#f6f8ff;--muted:#b1bfd8;--cyan:#65ddff;--blue:#78a9ff;--violet:#bc9cff;--pink:#ff8cc8;--lime:#b1ef75;--coral:#ffb08e;--radius:22px;--shadow:0 24px 70px #0005;font-family:"Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);scroll-behavior:auto}
+body{margin:0;color:var(--text);min-height:810px}
+button{font:inherit}
+button{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.42}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:5px}
+h1,h2,h3,p{margin-top:0}
+h1,h2{letter-spacing:-.045em;line-height:1.06}
+h1{font-size:clamp(54px,89.28px,88px);margin-bottom:25px}
+h2{font-size:clamp(34px,48.96px,48px);margin-bottom:12px;max-width:1150px}
+h1[tabindex]:focus-visible,h2[tabindex]:focus-visible{outline:none}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.025em}
+p{line-height:1.6}
+small{line-height:1.5}
+.gradient{background:linear-gradient(105deg,#65ddff 5%,#b6a0ff 55%,#ff8cc8);color:var(--cyan);background-clip:text;-webkit-text-fill-color:transparent}
+.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";display:block;width:26px;height:2px;background:currentColor}
+.lead{color:var(--muted);font-size:clamp(16px,18.72px,18px);max-width:960px;line-height:1.5;margin-bottom:22px}
+.btn{border:1px solid var(--line);color:var(--text);background:var(--panel);padding:11px 16px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:600;transition:border-color .2s,background .2s;text-decoration:none;min-height:42px}
+.btn:hover:not(:disabled){border-color:var(--cyan);background:#1d2944}
+.btn.primary{background:linear-gradient(110deg,#85e6ff,#aaa6ff);border-color:transparent;color:#0b1630;box-shadow:0 6px 32px #65ddff24}
+.btn.primary:hover{background:linear-gradient(110deg,#b9f1ff,#c9c6ff)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;line-height:1.35;padding:5px 8px;border-radius:7px;border:1px solid var(--line);font-weight:700;letter-spacing:.02em;white-space:nowrap;background:#19233a;color:var(--muted)}
+.tag.ga{color:var(--lime);background:#1b3226;border-color:#355b3e}
+.tag.preview{color:var(--violet);background:#2a2145;border-color:#554674}
+.tag.soon{color:var(--coral);background:#3a2822;border-color:#75523d}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.brand{display:flex;align-items:center;gap:13px;font-size:14px;white-space:nowrap}
+.brand img{width:26px;height:26px}
+.brand strong{font-size:15px;font-weight:650}
+.brand span{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-left:1px solid var(--line);padding-left:13px}
+.scene{padding:27px clamp(20px,57.6px,64px) 24px;max-width:1470px;margin:auto;min-height:calc(810px - 146px);position:relative}
+.scene::before{content:"";pointer-events:none;position:absolute;top:0;right:0;width:70%;height:420px;z-index:-1;background:radial-gradient(ellipse at 80% 25%,#392c6b4a,transparent 65%)}
+.scene.entering .scene-head,.scene.entering .reveal{animation:arrive .65s both}
+.scene.entering .reveal:nth-child(2){animation-delay:.08s}
+.scene.entering .reveal:nth-child(3){animation-delay:.15s}
+.scene-head{margin-bottom:19px}
+.scene-head .lead{margin-bottom:12px}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.panel{background:linear-gradient(145deg,#17213b,#0e172d);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
+.panel p:last-child{margin-bottom:0}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.panel-title h3{font-size:18px;margin:0}
+.callout{border-left:3px solid var(--cyan);padding:11px 15px;background:#16334a52;border-radius:0 12px 12px 0;font-size:13px;color:#d6e8ff;line-height:1.55}
+.segmented{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#090f22;border:1px solid var(--line);margin-bottom:15px;max-width:100%;flex-wrap:wrap}
+.segmented button{background:transparent;border:0;color:var(--muted);border-radius:8px;padding:9px 13px;min-height:38px;font-size:13px;font-weight:600}
+.segmented button[aria-pressed="true"]{background:#263754;color:#fff}
+.source-line{margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted)}
+#models .mx-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
+#models .mx-lineup{padding:16px 18px}
+#models .mx-lineup .panel-title{margin-bottom:10px}
+#models .mx-lineup .panel-title .btn{min-height:34px;padding:7px 12px;font-size:12px}
+#models .mx-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#models .mx-card{--mx:var(--cyan);text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0;padding:9px 10px 10px;border:1px solid #34476a;border-top:3px solid var(--mx);border-radius:12px;background:#111c33;color:var(--text);transition:border-color .2s,background .2s,box-shadow .2s,transform .2s}
+#models .mx-card:hover{border-color:var(--mx)}
+#models .mx-card[aria-pressed="true"]{border-color:var(--mx);background:color-mix(in srgb,var(--mx) 15%,#111c33);box-shadow:0 0 24px color-mix(in srgb,var(--mx) 30%,transparent);transform:translateY(-2px)}
+#models .mx-job{font-size:8.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--mx)}
+#models .mx-card strong{font-size:12px;line-height:1.25}
+#models .mx-stat{font-size:25px;font-weight:750;letter-spacing:-.03em;line-height:1.1;color:var(--mx);margin-top:3px;font-variant-numeric:tabular-nums}
+#models .mx-card small{font-size:9.5px;line-height:1.3;color:var(--muted);flex:1;margin-bottom:5px}
+#models .mx-card .tag{align-self:flex-start;font-size:9px;padding:3px 6px;white-space:normal}
+#models .mx-where{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:11px;color:var(--muted)}
+#models .mx-where>span:first-child{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-right:2px}
+#models .mx-where span[data-where]{padding:5px 10px;border-radius:20px;border:1px solid #34476a;background:#0e182c;transition:color .25s,border-color .25s,background .25s,box-shadow .25s}
+#models .mx-where span.lit{color:#fff;border-color:var(--cyan);background:#18364b;box-shadow:0 0 14px #65ddff38}
+#models .mx-detail{--mx:var(--cyan);padding:16px 18px;border-top:3px solid var(--mx)}
+#models .mx-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+#models .mx-head h3{font-size:20px;margin:0 4px 0 0;color:var(--mx)}
+#models .mx-what{font-size:12.5px;line-height:1.45;color:var(--muted);margin:0 0 10px}
+#models .mx-detail .segmented{margin-bottom:9px}
+#models .mx-detail .segmented button{font-size:12px;padding:6px 10px;min-height:32px}
+#models .mx-quality{font-size:12.5px;line-height:1.45;margin:0 0 10px;padding-left:10px;border-left:2px solid var(--mx)}
+#models .mx-rows{display:grid;gap:8px;margin-bottom:12px}
+#models .mx-row{display:grid;grid-template-columns:84px minmax(0,1fr) 118px;gap:10px;align-items:center;font-size:11.5px}
+#models .mx-row>span{color:var(--muted)}
+#models .mx-row>strong{font-size:12.5px;text-align:right;color:var(--mx);font-variant-numeric:tabular-nums;white-space:nowrap}
+#models .mx-track{position:relative;height:15px;border-radius:8px;background:#26334f;border:1px solid #3b4c6e}
+#models .mx-fill{position:absolute;left:0;top:0;bottom:0;width:0;min-width:4px;border-radius:8px;background:linear-gradient(90deg,var(--mx),color-mix(in srgb,var(--mx) 55%,#fff));box-shadow:0 0 12px color-mix(in srgb,var(--mx) 50%,transparent);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+#models .mx-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin:-2px 0 8px}
+#models .mx-legend span{display:inline-flex;align-items:center;gap:6px}
+#models .mx-legend i{width:18px;height:9px;border-radius:5px;background:linear-gradient(90deg,var(--mx),color-mix(in srgb,var(--mx) 55%,#fff))}
+#models .mx-legend .them i{background:#26334f;border:1px solid #3b4c6e}
+#models .mx-mark{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 6px #fff9}
+#models .mx-note{font-size:10.5px;color:var(--muted);margin:-5px 0 10px}
+#models .mx-big{display:flex;align-items:baseline;gap:10px;margin:2px 0 10px}
+#models .mx-big strong{font-size:34px;letter-spacing:-.03em;color:var(--mx);line-height:1;white-space:nowrap}
+#models .mx-big span{font-size:12px;color:var(--muted);line-height:1.4}
+#models .mx-flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:2px 0 12px;font-size:11.5px}
+#models .mx-flow span{padding:6px 10px;border-radius:9px;border:1px solid #45507a;background:#181f3c}
+#models .mx-flow span.loop{border-style:dashed;border-color:var(--mx);color:var(--mx);background:color-mix(in srgb,var(--mx) 10%,#111c33)}
+#models .mx-flow b{color:var(--mx);font-weight:400}
+#models .mx-detail .callout{font-size:12px;margin-bottom:9px;padding:8px 12px;border-color:var(--mx)}
+#models .mx-price{font-size:12px;line-height:1.45;margin:0 0 7px}
+#models .mx-price b{color:var(--coral);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;margin-right:6px}
+#models .mx-basis{font-size:10.5px;line-height:1.4;color:var(--muted);margin:0 0 6px}
+#models .mx-stat{font-size:23px}
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.scene:not(.hero){padding-top:22px;padding-bottom:17px}
+.scene-head{margin-bottom:15px}
+.scene-head .eyebrow{font-size:11px;margin-bottom:10px}
+.scene-head h2{font-size:44px;margin-bottom:10px}
+.scene-head .lead{font-size:17px;line-height:1.45;max-width:1100px}
+.panel{padding:18px}
+.panel-title{margin-bottom:14px}
+.source-line{margin-top:13px}
+.segmented{margin-bottom:12px}
+html,body{width:100%;height:100%;margin:0;min-height:0;overflow:hidden}
+.slide-frame{position:absolute;left:50%;top:50%;width:1440px;height:810px;transform:translate(-50%,-50%) scale(var(--fit,1));overflow:hidden}
+.slide-frame>.scene{min-height:0;height:100%}
+.slide-frame>.scene{display:flex;flex-direction:column}
+.slide-frame>.scene>:not(.scene-head){zoom:1.1}
+.slide-frame>.scene>.reveal{flex:1;min-height:0;align-items:stretch}
+#models .mx-detail{display:flex;flex-direction:column}
+#models .mx-detail>.callout{margin-top:auto}
+
+#models .mx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;flex:1}
+#models .mx-card{padding:15px 16px;gap:6px}
+#models .mx-card strong{font-size:18px}
+#models .mx-job{font-size:11px}
+#models .mx-stat{font-size:28px}
+#models .mx-card small{font-size:14px;max-width:225px}
+#models .mx-card .tag,.mx-head .tag{font-size:12px}
+#models .mx-lineup{display:flex;flex-direction:column}
+#models .mx-where{font-size:13px}
+#models .mx-head{margin-bottom:14px}
+#models .mx-head h3{font-size:22px}
+#models .mx-what,#models .mx-quality,#models .mx-detail .callout{font-size:16px;line-height:1.45;margin-bottom:17px}
+#models .mx-rows{gap:18px;margin:12px 0}
+#models .mx-row{grid-template-columns:96px minmax(0,1fr) 78px;font-size:14px}
+#models .mx-row>strong,#models .mx-flow{font-size:15px}
+#models .mx-fill{min-width:0}
+#models .mx-note{font-size:13px;margin-top:8px}
+#models #mx-tour:disabled{background:#263754;color:#ced8ec;opacity:1;box-shadow:none}
+#models .mx-flow{margin-top:20px}
+#models .mx-flow span{animation:arrive .45s both}
+#models .mx-detail>.callout{margin-top:auto;margin-bottom:0}
+
+.scene-head h2{padding-bottom:7px;margin-bottom:3px}
+</style>
+</head>
+<body>
+<div class="slide-frame">
+  <section class="scene entering" id="models" data-title="Model choice" aria-labelledby="models-title">
+    <div class="scene-head">
+      <div class="eyebrow">01 / Model choice</div>
+      <h2 id="models-title" tabindex="-1">Which Microsoft AI model<br><span class="gradient">fits the task?</span></h2>
+      <p class="lead">A team name, a draft reply, a code change and an illustration each need a different kind of output.</p>
+    </div>
+    <div class="split mx-layout reveal">
+      <div class="panel mx-lineup">
+        <div class="panel-title"><h3>Member services portal</h3><button class="btn primary controls" id="mx-tour">Tour the lineup</button></div>
+        <div class="mx-grid" role="group" aria-label="Choose a Microsoft AI model">
+          <button class="mx-card" data-model="decision" aria-pressed="true" style="--mx:#b1ef75">
+            <span class="mx-job">Member inbox</span><strong>Decision 1.1</strong>
+            <span class="mx-stat">Route</span><small>Choose which team should read a message.</small>
+            <span class="tag ga">Generally available</span>
+          </button>
+          <button class="mx-card" data-model="think" aria-pressed="false" style="--mx:#65ddff">
+            <span class="mx-job">Staff assistance</span><strong>MAI Thinking 1</strong>
+            <span class="mx-stat">Draft</span><small>Suggest a question for staff to review.</small>
+            <span class="tag preview">Foundry preview</span>
+          </button>
+          <button class="mx-card" data-model="code" aria-pressed="false" style="--mx:#bc9cff">
+            <span class="mx-job">Development</span><strong>MAI Code 2 Flash</strong>
+            <span class="mx-stat">Code</span><small>Write tests for the routing rule.</small>
+            <span class="tag preview">Limited Foundry preview</span>
+          </button>
+          <button class="mx-card" data-model="image" aria-pressed="false" style="--mx:#ffb08e">
+            <span class="mx-job">Portal design</span><strong>MAI Image 2.7</strong>
+            <span class="mx-stat">Edit</span><small>Update a help graphic for the ID card page.</small>
+            <span class="tag preview">Foundry preview</span>
+          </button>
+        </div>
+        <div class="mx-where"><span>Available in</span><span data-where="foundry">Microsoft Foundry</span><span data-where="github">GitHub Copilot</span></div>
+      </div>
+      <div class="panel mx-detail" id="mx-detail" aria-live="polite"></div>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+"use strict";
+const byId = (id) => document.getElementById(id);
+const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+let modelKey = "decision", modelView = 0, modelTimer = null;
+const MODELS = {
+  decision: {
+    name: "Microsoft-Decision-1.1", color: "#b1ef75", where: ["foundry"],
+    tags: [["Generally available", "ga"]],
+    what: "The application provides a list of teams. The model returns one choice and a probability for each option.",
+    views: [
+      { label: "ID card example", quality: "\u201cI lost my member ID card. Can you mail me a new one?\u201d",
+        rows: [["ID cards",99.8803,"99.88%"],["Claims",0.0437,"0.04%"],["Review",0.0761,"0.08%"]],
+        note: "Recorded Foundry response to a fictional message." },
+      { label: "How it works", quality: "The model scores the choices. A rule in the application determines whether staff need to review the message.",
+        flow: ["Message","Scores","Rule","Team"] }
+    ],
+    impact: "The score describes where the message belongs. It says nothing about whether a claim will be paid."
+  },
+  think: {
+    name: "MAI-Thinking-1", color: "#65ddff", where: ["foundry"],
+    tags: [["Preview", "preview"]],
+    what: "A language model can draft a reply when the message leaves something out. A staff member checks it before sending.",
+    views: [{quality: "Example draft: \u201cAre you asking about a claim we received or a form you sent us?\u201d",
+      flow: ["Message","Draft","Staff review"]}],
+    impact: "A draft can ask for clarification. Only the claims system can confirm that it received the paperwork."
+  },
+  code: {
+    name: "MAI Code 2 Flash", color: "#bc9cff", where: ["github","foundry"],
+    tags: [["Limited Foundry preview","preview"]],
+    what: "Ask the coding model to write tests for messages that fall just below, exactly at or above the routing threshold.",
+    views: [{quality: "At an 80% threshold, a 79% match goes to staff. An 80% match qualifies for the suggested team.",
+      flow:["Routing rule","Test cases","Code review"]}],
+    impact: "Developers can test the rule with fixed scores, without calling the decision model again."
+  },
+  image: {
+    name: "MAI Image 2.7", color: "#ffb08e", where: ["foundry"],
+    tags: [["Public preview","preview"]],
+    what: "Edit an illustration for a help page. Start with a fictional card and highlight where to find the member ID.",
+    views: [{quality: "Example edit: \u201cHighlight the ID field. Keep the rest of the illustration unchanged.\u201d",
+      flow:["Sample card","Edit","Design review"]}],
+    impact: "Use a fictional card. A reviewer checks every label and the accompanying instructions before publication."
+  }
+};
+const MODEL_ORDER = Object.keys(MODELS);
+function setPressed(selector, attribute, value) {
+        all(selector).forEach((button) => button.setAttribute("aria-pressed", String(button.dataset[attribute] === String(value))));
+      }
+function element(tag, text, className) {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (className) node.className = className;
+        return node;
+      }
+function renderModel(key = modelKey, view = 0) {
+        const model = MODELS[key];
+        if (!model || !model.views[view]) throw new RangeError(`Unknown model view: ${key}/${view}`);
+        modelKey = key;
+        modelView = view;
+        const current = model.views[view];
+        setPressed("[data-model]", "model", key);
+        all("[data-where]").forEach((chip) => chip.classList.toggle("lit", model.where.includes(chip.dataset.where)));
+        const panel = byId("mx-detail");
+        panel.style.setProperty("--mx", model.color);
+        const head = element("div", undefined, "mx-head");
+        head.append(element("h3", model.name), ...model.tags.map(([text, kind]) => element("span", text, `tag ${kind}`)));
+        const nodes = [head, element("p", model.what, "mx-what")];
+        if (model.views.length > 1) {
+          const toggle = element("div", undefined, "segmented controls");
+          toggle.setAttribute("aria-label", "Choose a comparison");
+          model.views.forEach((item, index) => {
+            const button = element("button", item.label);
+            button.dataset.mxView = String(index);
+            button.setAttribute("aria-pressed", String(index === view));
+            button.addEventListener("click", () => { stopModelTour(); renderModel(key, index); });
+            toggle.append(button);
+          });
+          nodes.push(toggle);
+        }
+        nodes.push(element("p", current.quality, "mx-quality"));
+        if (current.rows && current.base) {
+          const legend = element("div", undefined, "mx-legend");
+          const me = element("span", undefined, "me");
+          me.append(element("i"), document.createTextNode(current.me ?? model.name));
+          const them = element("span", undefined, "them");
+          them.append(element("i"), document.createTextNode(`${current.base} = 100%`));
+          legend.append(me, them);
+          nodes.push(legend);
+        }
+        if (current.rows) {
+          const rows = element("div", undefined, "mx-rows");
+          current.rows.forEach(([label, value, text, mark]) => {
+            const row = element("div", undefined, "mx-row");
+            const track = element("div", undefined, "mx-track");
+            const fill = element("i", undefined, "mx-fill");
+            fill.dataset.value = String(value);
+            track.append(fill);
+            if (mark !== undefined) {
+              const marker = element("i", undefined, "mx-mark");
+              marker.style.left = `${mark}%`;
+              track.append(marker);
+            }
+            row.append(element("span", label), track, element("strong", text));
+            rows.append(row);
+          });
+          nodes.push(rows);
+          if (current.note) nodes.push(element("p", current.note, "mx-note"));
+        }
+        if (current.big) {
+          const big = element("div", undefined, "mx-big");
+          big.append(element("strong", current.big[0]), element("span", current.big[1]));
+          nodes.push(big);
+        }
+        if (current.flow) {
+          const flow = element("div", undefined, "mx-flow");
+          current.flow.forEach((label, index) => {
+            if (index) {
+              const arrow = element("b", "→");
+              arrow.setAttribute("aria-hidden", "true");
+              flow.append(arrow);
+            }
+            flow.append(element("span", label, index > 0 && index < current.flow.length - 1 ? "loop" : ""));
+          });
+          nodes.push(flow);
+        }
+        nodes.push(element("div", model.impact, "callout"));
+        if (model.price) {
+          const price = element("p", undefined, "mx-price");
+          price.append(element("b", "Price"), document.createTextNode(model.price));
+          nodes.push(price);
+        }
+        if (model.basis) nodes.push(element("p", `Measured on ${model.basis}`, "mx-basis"));
+        panel.replaceChildren(...nodes);
+        window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+          all(".mx-fill", panel).forEach((fill) => { fill.style.width = `${fill.dataset.value}%`; });
+        }));
+      }
+function stopModelTour() {
+        if (modelTimer !== null) {
+          clearInterval(modelTimer);
+          modelTimer = null;
+        }
+        byId("mx-tour").textContent = "Tour the lineup";
+      }
+function playModelTour() {
+        if (modelTimer !== null) { stopModelTour(); return; }
+        if (reduced.matches) return;
+        renderModel(MODEL_ORDER[0]);
+        byId("mx-tour").textContent = "Pause tour";
+        modelTimer = setInterval(() => {
+          renderModel(MODEL_ORDER[MODEL_ORDER.indexOf(modelKey) + 1]);
+          if (modelKey === MODEL_ORDER.at(-1)) stopModelTour();
+        }, 6000);
+      }
+all("[data-model]").forEach((button) => button.addEventListener("click", () => { stopModelTour(); renderModel(button.dataset.model); }));
+byId("mx-tour").addEventListener("click", playModelTour);
+const fit = () => document.documentElement.style.setProperty("--fit", String(Math.min(innerWidth / 1440, innerHeight / 810)));
+addEventListener("resize", fit);
+fit();
+renderModel("decision");
+const applyMotion = () => {
+if (reduced.matches) stopModelTour();
+byId("mx-tour").disabled = reduced.matches;
+};
+reduced.addEventListener("change", applyMotion);
+applyMotion();
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { stopModelTour(); }
+});
+})();
+</script>
+</body>
+</html>

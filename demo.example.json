@@ -1,0 +1,18 @@
+{
+  "subscription": "<subscription-id>",
+  "region": "eastus2",
+  "account": "<foundry-account-name>",
+  "project": "<foundry-project-name>",
+  "decision": "<decision-deployment-name>",
+  "thinking": "<thinking-deployment-name>",
+  "speech": "<speech-resource-name>",
+  "search": "<search-service-name>",
+  "knowledge_base": "member-cards",
+  "knowledge_source": "card-source",
+  "agent": "card-guide",
+  "text_eval": "<citation-evaluation-id>",
+  "text_run": "<citation-run-id>",
+  "audio_eval": "<audio-evaluation-id>",
+  "audio_run": "<audio-run-id>",
+  "training_file": "<training-file-id>"
+}

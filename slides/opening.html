@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who should read this?</title>
+<style>
+:root{--bg:#080d1e;--panel:#111a32;--panel-2:#16203b;--line:#2c3853;--text:#f6f8ff;--muted:#b1bfd8;--cyan:#65ddff;--blue:#78a9ff;--violet:#bc9cff;--pink:#ff8cc8;--lime:#b1ef75;--coral:#ffb08e;--radius:22px;--shadow:0 24px 70px #0005;font-family:"Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:auto}
+body{margin:0;color:var(--text);min-height:810px}
+button{font:inherit}
+button{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.42}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:5px}
+h1,h2,h3,p{margin-top:0}
+h1,h2{letter-spacing:-.045em;line-height:1.06}
+h1{font-size:clamp(54px,89.28px,88px);margin-bottom:25px}
+h2{font-size:clamp(34px,48.96px,48px);margin-bottom:12px;max-width:1150px}
+h1[tabindex]:focus-visible,h2[tabindex]:focus-visible{outline:none}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.025em}
+p{line-height:1.6}
+small{line-height:1.5}
+.gradient{background:linear-gradient(105deg,#65ddff 5%,#b6a0ff 55%,#ff8cc8);color:var(--cyan);background-clip:text;-webkit-text-fill-color:transparent}
+.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";display:block;width:26px;height:2px;background:currentColor}
+.lead{color:var(--muted);font-size:clamp(16px,18.72px,18px);max-width:960px;line-height:1.5;margin-bottom:22px}
+.tiny{font-size:12px;line-height:1.5;color:var(--muted)}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.scene{padding:27px clamp(20px,57.6px,64px) 24px;max-width:1470px;margin:auto;min-height:calc(810px - 146px);position:relative}
+.scene::before{content:"";pointer-events:none;position:absolute;top:0;right:0;width:70%;height:420px;z-index:-1;background:radial-gradient(ellipse at 80% 25%,#392c6b4a,transparent 65%)}
+.scene.entering .reveal{animation:arrive .65s both}
+.scene.entering .reveal:nth-child(2){animation-delay:.08s}
+.scene.entering .reveal:nth-child(3){animation-delay:.15s}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:24px;padding-top:54px}
+.hero .lead{max-width:570px;font-size:20px;margin-bottom:32px}
+.hero h1{padding-bottom:12px;margin-bottom:13px}
+.hero-meta{margin-top:33px;display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:12px}
+.hero-meta b{color:var(--text);font-weight:600}
+.hero-foot{margin-top:27px;max-width:525px;font-size:16px;color:#ced8ec}
+.constellation{min-height:460px;position:relative;isolation:isolate}
+.constellation::before{content:"";position:absolute;inset:10%;border-radius:50%;background:conic-gradient(from 25deg,#127fe04d,#ca66ff44,#ff748e3b,#50e8ff44,#127fe04d);filter:blur(46px);animation:glow 6s ease-in-out infinite alternate;z-index:-1}
+.orbit{position:absolute;width:350px;height:350px;left:50%;top:50%;margin:-175px;border:1px solid #5f749c60;border-radius:50%}
+.orbit.outer{width:450px;height:450px;margin:-225px;border-style:dashed;border-color:#53648960;animation:rotate 55s linear infinite}
+.orbit.inner{width:210px;height:210px;margin:-105px;border-color:#9e9bfa77;box-shadow:0 0 45px #8675ff24,inset 0 0 40px #8675ff19}
+.hub{position:absolute;width:166px;height:166px;left:50%;top:50%;margin:-83px;border-radius:30px;background:linear-gradient(135deg,#25344e,#15203b);border:1px solid #8d9cc88f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;box-shadow:0 20px 65px #0007}
+.hub img{width:70px;height:70px;padding:10px;background:#edf1ff;border-radius:18px}
+.hub span{font-size:12px;font-weight:700}
+.satellite{position:absolute;border:1px solid #456187;border-radius:16px;background:#142039;padding:13px 18px;display:flex;align-items:center;gap:11px;font-size:13px;box-shadow:var(--shadow)}
+.satellite img{width:32px;height:32px;background:#edf1ff;padding:4px;border-radius:7px}
+.satellite small{display:block;font-size:12px;color:#ced8ec;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.satellite.s1{left:37%;top:1%;border-color:#7562a4}
+.satellite.s2{right:0;top:42%;border-color:#548a99}
+.satellite.s3{left:34%;bottom:0;border-color:#9b6886}
+.satellite.s4{left:-3%;top:42%;border-color:#537f65}
+.orbit-dot{position:absolute;width:8px;height:8px;background:var(--cyan);border-radius:50%;top:44px;left:44px;box-shadow:0 0 15px var(--cyan)}
+.story-strip{margin-top:23px;display:flex;justify-content:center;gap:15px;font-size:13px;color:#ced8ec;letter-spacing:.04em}
+.story-strip span::after{content:" /";margin-left:15px;color:#526482}
+.story-strip span:last-child::after{content:"";margin:0}
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes glow{from{opacity:.65}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.scene:not(.hero){padding-top:22px;padding-bottom:17px}
+html,body{width:100%;height:100%;margin:0;min-height:0;overflow:hidden}
+.slide-frame{position:absolute;left:50%;top:50%;width:1440px;height:810px;transform:translate(-50%,-50%) scale(var(--fit,1));overflow:hidden}
+.slide-frame>.scene{min-height:0;height:100%}
+</style>
+</head>
+<body>
+<div class="slide-frame">
+<section class="scene hero entering" id="opening" data-title="Who should read this?" aria-labelledby="opening-title">
+      <div class="reveal">
+        <div class="eyebrow">Microsoft Ignite 2026 / Member services</div>
+        <h1 id="opening-title" tabindex="-1">Who should<br><span class="gradient">read this?</span></h1>
+        <p class="lead">&ldquo;Did the paperwork from my last visit go through?&rdquo;<br>Route it to claims or ask for more detail?</p>
+        <div class="hero-meta">
+          <span><b>Microsoft AI</b> models</span>
+          <span><b>Foundry</b> Managed Compute</span>
+        </div>
+        <p class="tiny hero-foot">Fictional messages only. The demo suggests a team. It never looks up a member or decides a claim.</p>
+      </div>
+      <div class="reveal">
+        <div class="constellation" aria-label="Microsoft Foundry: models, routing, review and dedicated compute">
+          <div class="orbit outer" aria-hidden="true"><i class="orbit-dot"></i></div>
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="orbit inner" aria-hidden="true"></div>
+          <div class="hub">{{foundry}}<span>Microsoft Foundry</span></div>
+          <div class="satellite s1">{{models}}<div><small>Model choice</small>Microsoft AI</div></div>
+          <div class="satellite s2">{{foundry}}<div><small>Open models</small>Managed Compute</div></div>
+          <div class="satellite s3">{{insights}}<div><small>Review rule</small>Score threshold</div></div>
+          <div class="satellite s4">{{models}}<div><small>Routing</small>Decision 1.1</div></div>
+        </div>
+        <div class="story-strip" aria-hidden="true"><span>CHOOSE</span><span>ROUTE</span><span>REVIEW</span><span>HOST</span></div>
+      </div>
+    </section>
+</div>
+<script>
+(() => {
+"use strict";
+const fit = () => document.documentElement.style.setProperty("--fit", String(Math.min(innerWidth / 1440, innerHeight / 810)));
+addEventListener("resize", fit);
+fit();
+})();
+</script>
+</body>
+</html>
